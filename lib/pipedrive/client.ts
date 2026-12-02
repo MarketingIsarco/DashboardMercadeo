@@ -26,6 +26,11 @@ export interface PipedriveDeal {
   title: string;
   add_time: string;
   close_time: string | null;
+  /**
+   * `YYYY-MM-DD HH:MM:SS` (UTC) en que el trato se marcó perdido; `null` si
+   * no lo está. Corta el primer contacto: lo posterior no es respuesta.
+   */
+  lost_time?: string | null;
   /** `YYYY-MM-DD HH:MM:SS` en que el trato se marcó ganado; `null` si no lo está. */
   won_time?: string | null;
   /** `YYYY-MM-DD HH:MM:SS` — último movimiento del deal. */

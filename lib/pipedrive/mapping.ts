@@ -136,14 +136,28 @@ interface PrimeraActividad {
  *
  * Se guarda también el creador porque el tiempo de primer contacto se le
  * acredita a **quien atendió el lead**, que no siempre es su dueño.
+ *
+ * `perdidoEn` (deal → instante en que se marcó perdido) descarta toda
+ * actividad creada **después** de la pérdida. Caso que lo motivó (dic 2026):
+ * tratos que el cliente descartó en la primera conversación, sin ninguna
+ * actividad, y que semanas después reactivó la campaña outbound de ISA. Sin
+ * este corte la plantilla de reactivación pasaba por "primer contacto" y el
+ * trato aparecía atendido a los 25 o 26 días (p. ej. 29943 y 29986). Lo que
+ * pasa después de perder el lead es remarketing, no tiempo de respuesta.
  */
-function firstActivityByDeal(activities: PipedriveActivity[]): Map<number, PrimeraActividad> {
+function firstActivityByDeal(
+  activities: PipedriveActivity[],
+  perdidoEn: Map<number, number>,
+): Map<number, PrimeraActividad> {
   const first = new Map<number, PrimeraActividad>();
 
   for (const a of activities) {
     if (!a.deal_id) continue;
     const t = parseTs(a.add_time);
     if (Number.isNaN(t)) continue;
+
+    const corte = perdidoEn.get(a.deal_id);
+    if (corte !== undefined && t > corte) continue;
 
     const prev = first.get(a.deal_id);
     if (prev === undefined || t < prev.ts) {
@@ -389,7 +403,17 @@ export async function loadDashboardData(): Promise<DashboardData> {
     return [];
   });
 
-  const firstActivity = firstActivityByDeal(activities);
+  // Instante de pérdida por trato, para no contar como primer contacto lo que
+  // se le hizo al lead después de perderlo (ver `firstActivityByDeal`).
+  // `lost_time` es la fuente; `close_time` es el respaldo en tratos perdidos
+  // de cuentas que no devuelvan el primero.
+  const perdidoEn = new Map<number, number>();
+  for (const d of deals) {
+    const raw = d.lost_time || (d.status === 'lost' ? d.close_time : null);
+    const ts = parseTs(raw);
+    if (!Number.isNaN(ts)) perdidoEn.set(d.id, ts);
+  }
+  const firstActivity = firstActivityByDeal(activities, perdidoEn);
   const reuniones = reunionesPorTrato(activities);
   // "Hoy" en Bogotá, para no tomar como visita una reunión que aún no ocurre.
   const hoy = new Date(Date.now() + CRM_UTC_OFFSET_HOURS * 3_600_000).toISOString().slice(0, 10);
