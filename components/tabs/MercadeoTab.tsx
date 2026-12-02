@@ -9,6 +9,7 @@ import { GRID_COLOR, TICK_COLOR, legendBottom } from '@/components/charts/setup'
 import { pctLabelsBar, pctLabelsDoughnut } from '@/components/charts/pctLabels';
 import { valueLabelsBar } from '@/components/charts/valueLabels';
 import { TasasMercado } from '@/components/TasasMercado';
+import { QrCodigos } from '@/components/tabs/QrCodigos';
 import { DataTable } from '@/components/ui/DataTable';
 import { Kpi, KpiGrid } from '@/components/ui/Kpi';
 import { Section } from '@/components/ui/Section';
@@ -191,6 +192,14 @@ export function MercadeoTab({ data, filtered, ganados, filters, meta }: TabProps
         sub="Quién es el cliente que estamos registrando en el embudo · demográfico, psicográfico y económico"
       >
         <BuyerPersona filtered={filtered} ganados={ganados} meta={meta} />
+      </Section>
+
+      {/* 09 · Códigos QR — cargue manual mensual, no viene de Pipedrive */}
+      <Section
+        title="09 · Códigos QR"
+        sub="Qué piezas físicas y digitales están generando escaneos · responde a los filtros de Proyecto y fecha"
+      >
+        <QrCodigos filters={filters} />
       </Section>
     </>
   );
