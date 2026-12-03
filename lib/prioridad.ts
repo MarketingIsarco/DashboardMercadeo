@@ -45,11 +45,12 @@ export const UMBRAL_PROBABLE = 55;
 
 /** Escala secuencial de un solo tono (azul petróleo), de mayor a menor. */
 export const NIVEL_COLOR: Record<Nivel, string> = {
-  'Muy probable': '#073b52',
-  Probable: '#0b5f7e',
-  Neutro: '#18a3c5',
-  'Poco probable': '#8fc9da',
-  'Muy poco probable': '#c5d3db',
+  // Sobre fondo oscuro la intensidad es brillo: el más probable es el más claro.
+  'Muy probable': '#3fb6d8',
+  Probable: '#2b8db0',
+  Neutro: '#246a84',
+  'Poco probable': '#36424e',
+  'Muy poco probable': '#272d36',
 };
 
 /** Puntos de etapa por índice de `STAGES`. */

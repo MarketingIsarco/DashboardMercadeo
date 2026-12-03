@@ -64,7 +64,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading || !password}
-          className="mt-5 w-full rounded-lg bg-accent py-2.5 text-sm font-semibold text-white transition-opacity disabled:opacity-50"
+          className="mt-5 w-full rounded-lg bg-accent py-2.5 text-sm font-semibold text-bg transition-opacity disabled:opacity-50"
         >
           {loading ? 'Verificando…' : 'Ingresar'}
         </button>

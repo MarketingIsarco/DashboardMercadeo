@@ -53,8 +53,8 @@ const DIAS_CORTOS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
 /** Una línea por asesor. 12 colores: hoy son 11 asesores y crecen sin avisar. */
 const ADVISOR_COLORS = [
-  '#073b52', '#f2b134', '#0b5f7e', '#12a56b', '#b8324a', '#8e5df2',
-  '#7fd6ea', '#ff8a3d', '#5fd8a5', '#e0662b', '#64748b', '#db2777',
+  '#2f86c4', '#f2b134', '#3fb6d8', '#12a56b', '#ff7a8c', '#8e5df2',
+  '#7fd6ea', '#ff8a3d', '#5fd8a5', '#e0662b', '#a3acba', '#db2777',
 ];
 
 /** Últimos `n` meses `YYYY-MM` terminando en el mes de `today`, en orden. */
@@ -212,8 +212,8 @@ function Tendencia({ leads, ganados, today }: { leads: Lead[]; ganados: Lead[]; 
         type: 'bar',
         label: 'Leads',
         data: leadsPorMes,
-        backgroundColor: '#0b5f7e44',
-        borderColor: '#0b5f7e',
+        backgroundColor: '#3fb6d844',
+        borderColor: '#3fb6d8',
         borderWidth: 2,
         order: 2,
       },
@@ -340,7 +340,7 @@ function AlertasAsesor({ open, advisors, today }: { open: Lead[]; advisors: stri
         {
           header: 'Al día',
           align: 'right',
-          cell: (r) => <span className="font-semibold text-[#0e8a59]">{r.counts.aldia || '–'}</span>,
+          cell: (r) => <span className="font-semibold text-[#2fd08f]">{r.counts.aldia || '–'}</span>,
         },
         {
           header: 'Gestión vencida',
@@ -421,7 +421,7 @@ function DetalleVencidos({
         { header: 'Creación', cell: ({ l }) => <span className="text-dim">{l.date}</span> },
         {
           header: 'Próxima actividad',
-          cell: ({ l }) => <span className="font-semibold text-[#b7791f]">{l.nextActivity}</span>,
+          cell: ({ l }) => <span className="font-semibold text-[#f2b134]">{l.nextActivity}</span>,
         },
         {
           header: 'Días vencido',
@@ -516,11 +516,11 @@ const CORTES_VELOCIDAD_H = [1, 6, 12, 24];
  * desaparecen en texto pequeño).
  */
 const BANDAS_VELOCIDAD = [
-  { label: 'Menos de 1 h', corto: '< 1 h', color: '#12a56b', texto: '#0e8a59' },
-  { label: '1 a 6 h', corto: '1 a 6 h', color: '#9be3c3', texto: '#65a30d' },
-  { label: '6 a 12 h', corto: '6 a 12 h', color: '#f2b134', texto: '#b7791f' },
+  { label: 'Menos de 1 h', corto: '< 1 h', color: '#12a56b', texto: '#2fd08f' },
+  { label: '1 a 6 h', corto: '1 a 6 h', color: '#9be3c3', texto: '#9bd35a' },
+  { label: '6 a 12 h', corto: '6 a 12 h', color: '#f2b134', texto: '#f2b134' },
   { label: '12 a 24 h', corto: '12 a 24 h', color: '#ffb27a', texto: '#c4561f' },
-  { label: 'Más de 24 h', corto: '> 24 h', color: '#d6455a', texto: '#c23a4f' },
+  { label: 'Más de 24 h', corto: '> 24 h', color: '#d6455a', texto: '#ff7a8c' },
 ];
 
 interface ContactoRow {
@@ -832,7 +832,7 @@ function AccionesDiarias({
                   font: { size: 9 },
                   // Sábados y domingos en gris claro: el valle del fin de
                   // semana se lee sin tener que contar días.
-                  color: (ctx) => (esFinDeSemana(ctx.index) ? '#c3c3d1' : TICK_COLOR),
+                  color: (ctx) => (esFinDeSemana(ctx.index) ? '#5a6272' : TICK_COLOR),
                 },
               },
               y: {
@@ -1125,9 +1125,9 @@ const ROJO_TARDIO = BANDAS_VELOCIDAD[BANDAS_VELOCIDAD.length - 1].texto;
 type FiltroEstado = 'todos' | 'abiertos';
 
 function estadoTrato(l: Lead): { label: string; color: string } {
-  if (l.status === STATUS_WON) return { label: 'Ganado', color: '#0e8a59' };
+  if (l.status === STATUS_WON) return { label: 'Ganado', color: '#2fd08f' };
   if (l.status === STATUS_LOST) return { label: 'Perdido', color: '#94a3b8' };
-  return { label: 'Abierto', color: '#073b52' };
+  return { label: 'Abierto', color: '#2f86c4' };
 }
 
 function ContactoTardio({ leads, advisors }: { leads: Lead[]; advisors: string[] }) {
@@ -1569,13 +1569,13 @@ function filtrarReuniones(data: DashboardData, filters: FilterState, meta: Meta)
 }
 
 /**
- * Rojo (poca actividad) → amarillo → verde (mucha), aclarado un 45 % hacia
- * blanco para que el número siga siendo legible encima. Es la misma escala del
- * dashboard original, así que las celdas se leen igual que en el HTML.
+ * Rojo (poca actividad) → amarillo → verde (mucha), mezclado un 45 % hacia
+ * el grafito de la tarjeta para que el número claro se lea encima. Es la misma
+ * escala de color del dashboard original, apagada para el modo oscuro.
  */
 function heatColor(v: number, max: number): string {
   const t = v / max;
-  const mix = (c: number) => Math.round(c + (255 - c) * 0.45);
+  const mix = (c: number) => Math.round(c * 0.55 + 21 * 0.45);
 
   if (t <= 0.5) {
     const k = t / 0.5;
@@ -1629,9 +1629,9 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
   const columnas = [...horas, 'Sin hora'];
   const sinHora = columnas.length - 1;
 
-  const th = 'border border-border bg-[#f3f6fa] px-1.5 py-1 text-center text-2xs font-bold text-dim whitespace-nowrap';
+  const th = 'border border-border bg-[#1b1f27] px-1.5 py-1 text-center text-2xs font-bold text-dim whitespace-nowrap';
   const totalCell = 'border border-border bg-bg px-1.5 py-1 text-center text-xs font-extrabold';
-  const dashed = { borderLeft: '2px dashed #e2e5ef' };
+  const dashed = { borderLeft: '2px dashed #2e3440' };
 
   return (
     // Siete filas fijas: nunca hay scroll vertical. El horizontal sí aparece en
@@ -1652,7 +1652,7 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
         <tbody>
           {DIAS.map((dia, d) => (
             <tr key={dia}>
-              <th className={`${th} sticky left-0 z-10 ${d >= 5 ? 'bg-accent-soft' : ''}`}>{dia}</th>
+              <th className={`${th} sticky left-0 z-10 ${d >= 5 ? '!bg-[#1d2a33] text-accent' : ''}`}>{dia}</th>
               {heat.grid[d].map((v, c) => (
                 <td
                   key={c}
@@ -1681,7 +1681,7 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
                 {v || ''}
               </td>
             ))}
-            <td className="border-2 border-accent bg-accent px-1.5 py-1 text-center text-xs font-black text-white">
+            <td className="border-2 border-accent bg-accent px-1.5 py-1 text-center text-xs font-black text-bg">
               {heat.total}
             </td>
           </tr>

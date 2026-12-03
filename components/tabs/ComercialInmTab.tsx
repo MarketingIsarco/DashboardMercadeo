@@ -51,7 +51,7 @@ import type { TabProps } from '@/lib/selectors';
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-const ESTADO_COLOR = { abiertos: '#0b5f7e', ganados: '#12a56b', perdidos: '#d6455a' };
+const ESTADO_COLOR = { abiertos: '#3fb6d8', ganados: '#12a56b', perdidos: '#d6455a' };
 
 export function ComercialInmTab({ filtered, ganados, filters, meta }: TabProps) {
   const leads = useMemo(() => filtered.filter(esInmobiliaria), [filtered]);
@@ -297,7 +297,7 @@ function Dona({ titulo, dist, colores }: { titulo: string; dist: Distribucion; c
                 {
                   data: items.map((i) => i.n),
                   backgroundColor: items.map((i) => `${paleta[dist.items.indexOf(i) % paleta.length]}cc`),
-                  borderColor: '#fff',
+                  borderColor: '#15181e',
                   borderWidth: 2,
                 },
               ],
@@ -350,7 +350,7 @@ function Histograma({ titulo, dist, color }: { titulo: string; dist: Distribucio
 
 const ESTADO_PILL: Record<FilaCliente['estado'], string> = {
   Abierto: 'bg-accent-soft text-accent',
-  Ganado: 'bg-green/20 text-[#0e8a59]',
+  Ganado: 'bg-green/20 text-[#2fd08f]',
   Perdido: 'bg-red/20 text-red',
 };
 

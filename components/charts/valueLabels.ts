@@ -37,13 +37,13 @@ const fmt = (v: number) => v.toLocaleString('es-CO');
 
 /**
  * Texto claro u oscuro según el color del segmento: blanco sobre el azul
- * petróleo, azul oscuro sobre el naranja o el ámbar, donde el blanco no se lee.
+ * petróleo, casi negro sobre el cian claro, el naranja o el ámbar, donde el blanco no se lee.
  */
 function textoSobre(color: unknown): string {
   const hex = typeof color === 'string' && /^#[0-9a-f]{6}/i.test(color) ? color.slice(1, 7) : '';
   if (!hex) return '#fff';
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#073b52' : '#fff';
+  return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? '#0d0f13' : '#fff';
 }
 
 function dibujar(chart: Chart, o: ValueLabelsOptions): void {
@@ -79,12 +79,12 @@ function dibujar(chart: Chart, o: ValueLabelsOptions): void {
 
     if (o.totales) {
       ctx.font = "800 11px 'Montserrat', sans-serif";
-      ctx.fillStyle = '#073b52';
+      ctx.fillStyle = '#eceff4';
       for (const t of Object.values(tope)) ctx.fillText(fmt(t.total), t.x, t.y - 9);
     }
   } else {
     ctx.font = "600 10px 'Montserrat', sans-serif";
-    ctx.fillStyle = '#4a4a63';
+    ctx.fillStyle = '#d5dae3';
     for (const { ds, meta } of visibles) {
       (ds.data as unknown[]).forEach((raw, i) => {
         const v = Number(raw) || 0;

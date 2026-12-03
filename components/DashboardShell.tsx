@@ -96,7 +96,7 @@ export function DashboardShell() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center gap-4 bg-grad-head px-6 py-3 shadow-[0_8px_24px_-10px_rgba(5,39,58,0.6)]">
+      <header className="sticky top-0 z-40 flex items-center gap-4 bg-grad-head px-6 py-3 border-b border-border shadow-[0_8px_24px_-10px_rgba(0,0,0,0.7)]">
         <span className="flex shrink-0 items-center rounded-[14px] bg-white px-3.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
           <Image
             src={logoIsarco}
@@ -111,7 +111,7 @@ export function DashboardShell() {
 
         <div className="flex-1">
           <h1 className="text-xl font-extrabold tracking-[0.2px] text-white">Dashboard Comercial</h1>
-          <p className="mt-0.5 text-xs font-medium text-[#b9dbe8]">
+          <p className="mt-0.5 text-xs font-medium text-dim">
             Pipeline CRM en vivo desde Pipedrive
             {data ? ` · ${data.total.toLocaleString('es-CO')} leads` : ''}
           </p>

@@ -67,7 +67,7 @@ export function Popover({
       >
         <span>{label}</span>
         {count ? (
-          <span className="rounded-full bg-accent px-1.5 text-[10px] font-bold leading-4 text-white">
+          <span className="rounded-full bg-accent px-1.5 text-[10px] font-bold leading-4 text-bg">
             {count}
           </span>
         ) : null}
@@ -88,7 +88,7 @@ export function Popover({
           role="dialog"
           aria-label={typeof label === 'string' ? label : undefined}
           style={{ width }}
-          className={`absolute top-full z-50 mt-1.5 rounded-xl border border-border bg-card p-2 shadow-[0_8px_28px_-6px_rgba(26,26,46,0.18)] ${
+          className={`absolute top-full z-50 mt-1.5 rounded-xl border border-border bg-card p-2 shadow-[0_12px_32px_-6px_rgba(0,0,0,0.6)] ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >

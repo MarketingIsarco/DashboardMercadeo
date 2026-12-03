@@ -3,16 +3,24 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
   @apply bg-bg text-text font-sans text-sm leading-normal;
   background:
-    radial-gradient(1100px 500px at 8% -5%, rgba(24, 163, 197, 0.16), transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, rgba(11, 95, 126, 0.1), transparent 60%),
-    #eef2f7;
+    radial-gradient(1100px 500px at 8% -5%, rgba(63, 182, 216, 0.05), transparent 60%),
+    #0d0f13;
   background-attachment: fixed;
+}
+
+/* Campos de formulario: el navegador los pinta gris claro en modo oscuro. */
+@layer base {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    @apply bg-panel2 text-text placeholder:text-muted;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -20,7 +28,7 @@ body {
   height: 9px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c4cfdb;
+  background: #2e3440;
   border-radius: 5px;
 }
 
@@ -29,7 +37,7 @@ body {
     @apply rounded-[20px] border border-border bg-card px-6 py-5 shadow-panel;
   }
   .section-title {
-    @apply flex items-center gap-2.5 text-[16px] font-extrabold tracking-tight text-accent-d;
+    @apply flex items-center gap-2.5 text-[16px] font-extrabold tracking-tight text-text;
   }
   .section-title::before {
     content: '';
@@ -39,7 +47,7 @@ body {
     @apply mb-4 mt-1 text-xs text-dim;
   }
   .pill {
-    @apply cursor-pointer rounded-full border border-border bg-white px-3 py-1 text-xs font-semibold text-dim transition-colors hover:border-accent-2 hover:text-accent;
+    @apply cursor-pointer rounded-full border border-border bg-panel2 px-3 py-1 text-xs font-semibold text-dim transition-colors hover:border-accent-2 hover:text-accent;
   }
   .pill-on {
     @apply border-accent-border bg-accent-soft text-accent;
@@ -57,7 +65,7 @@ body {
     @apply mt-3 w-full border-collapse overflow-hidden rounded-xl text-xs;
   }
   .dt th {
-    @apply whitespace-nowrap bg-accent-d px-2.5 py-2 text-left text-[10px] font-bold uppercase tracking-wide text-white;
+    @apply whitespace-nowrap bg-panel2 px-2.5 py-2 text-left text-[10px] font-bold uppercase tracking-wide text-dim;
   }
   .dt thead tr:first-child th:first-child {
     @apply rounded-tl-xl;
@@ -66,13 +74,13 @@ body {
     @apply rounded-tr-xl;
   }
   .dt td {
-    @apply border-b border-[#eef2f6] px-2.5 py-1.5 text-text;
+    @apply border-b border-border px-2.5 py-1.5 text-text;
   }
   .dt tbody tr:nth-child(even) {
-    @apply bg-[#f8fafc];
+    @apply bg-[#181b22];
   }
   .dt tbody tr:hover {
-    @apply bg-[#e8f4f9];
+    @apply bg-[#1d2a33];
   }
   .kpi-card {
     @apply relative overflow-hidden rounded-2xl border border-border bg-card px-4 py-3.5 shadow-soft;

@@ -31,7 +31,7 @@ import {
 import type { TabProps } from '@/lib/selectors';
 import type { Lead, SaleDeal } from '@/lib/types';
 
-const FUNNEL_COLORS = ['#0b5f7e', '#8a6bbf', '#f2b134', '#12a56b', '#18a3c5', '#ff8a3d'];
+const FUNNEL_COLORS = ['#3fb6d8', '#8a6bbf', '#f2b134', '#12a56b', '#8fdcf0', '#ff8a3d'];
 
 function sourceColor(name: string): string {
   return SOURCE_COLORS[name] ?? SOURCE_FALLBACK;
@@ -312,8 +312,8 @@ function DigitalDonut({ ventas, digitalSources }: { ventas: Lead[]; digitalSourc
           datasets: [
             {
               data: [dig, noDig],
-              backgroundColor: ['#0b5f7e66', '#f2b13466'],
-              borderColor: ['#0b5f7e', '#f2b134'],
+              backgroundColor: ['#3fb6d866', '#f2b13466'],
+              borderColor: ['#3fb6d8', '#f2b134'],
               borderWidth: 2,
             },
           ],
@@ -411,7 +411,7 @@ function SalesByProject({ ventas, projects }: { ventas: Lead[]; projects: string
     .map((name, i) => ({ name, n: ventas.filter((l) => l.project === i).length }))
     .filter((r) => r.n > 0);
   const total = ventas.length || 1;
-  const palette = ['#073b52', '#ff8a3d', '#0b5f7e', '#18a3c5', '#12a56b', '#e0662b', '#8a6bbf', '#d6455a'];
+  const palette = ['#2f86c4', '#ff8a3d', '#3fb6d8', '#8fdcf0', '#12a56b', '#e0662b', '#8a6bbf', '#d6455a'];
 
   return (
     <ChartBox>
@@ -469,7 +469,7 @@ function TrendChart({
           datasets: [
             { type: 'bar' as const, label: 'Ventas', data: buckets.map((b) => b.v), backgroundColor: '#ff8a3d44', borderColor: '#ff8a3d', borderWidth: 2, order: 3 },
             { type: 'line' as const, label: 'Visitas', data: buckets.map((b) => b.vis), borderColor: '#12a56b', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 4, tension: 0.3, order: 1 },
-            { type: 'line' as const, label: 'Citas', data: buckets.map((b) => b.c), borderColor: '#18a3c5', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 4, tension: 0.3, order: 1 },
+            { type: 'line' as const, label: 'Citas', data: buckets.map((b) => b.c), borderColor: '#8fdcf0', backgroundColor: 'transparent', borderWidth: 2, pointRadius: 4, tension: 0.3, order: 1 },
             ...(goalCierres !== null
               ? [{
                   type: 'line' as const,
@@ -620,7 +620,7 @@ function SalesTable({ sales, ventas }: { sales: SaleDeal[]; ventas: Lead[] }) {
           {
             header: 'Canal',
             cell: (r) => (
-              <span style={{ color: r.isDigital ? '#0b5f7e' : '#f2b134' }}>
+              <span style={{ color: r.isDigital ? '#3fb6d8' : '#f2b134' }}>
                 {r.isDigital ? 'Digital' : 'No digital'}
               </span>
             ),
@@ -637,10 +637,10 @@ function SalesTable({ sales, ventas }: { sales: SaleDeal[]; ventas: Lead[] }) {
                 className="rounded-full px-2 py-0.5 text-2xs font-semibold"
                 style={
                   r.status === 'Abierto'
-                    ? { background: '#fff1d0', color: '#b7791f' }
+                    ? { background: '#3a2f17', color: '#f2b134' }
                     : r.status === 'Perdido'
                       ? { background: '#d6455a22', color: '#d6455a' }
-                      : { background: '#dcf7ea', color: '#12a56b' }
+                      : { background: '#133528', color: '#12a56b' }
                 }
               >
                 {r.status}

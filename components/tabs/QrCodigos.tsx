@@ -27,16 +27,16 @@ import type { FilterState } from '@/lib/selectors';
 // ─────────────────────────────────────────────────────────────────────
 
 const ESTADO_COLOR: Record<QrEstado, string> = {
-  Crece: '#0e8a59',
-  Nuevo: '#0e8a59',
-  Estable: '#64748b',
+  Crece: '#2fd08f',
+  Nuevo: '#2fd08f',
+  Estable: '#a3acba',
   Cae: '#d6455a',
-  Inactivo: '#b07a1e',
+  Inactivo: '#f2b134',
   'Nunca escaneado': '#d6455a',
 };
-const ALERTA_COLOR = { Cae: '#d6455a', 'Sin escaneos': '#d6455a', Inactivo: '#b07a1e', 'Sin campaña': '#b07a1e' } as const;
+const ALERTA_COLOR = { Cae: '#d6455a', 'Sin escaneos': '#d6455a', Inactivo: '#f2b134', 'Sin campaña': '#f2b134' } as const;
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-const BASE = '11, 95, 126'; // #0b5f7e
+const BASE = '63, 182, 216'; // #3fb6d8
 
 const fmt = (n: number) => n.toLocaleString('es-CO');
 
@@ -65,8 +65,8 @@ function Sparkline({ serie }: { serie: number[] }) {
   const last = pts[pts.length - 1];
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Escaneos por mes: ${serie.join(', ')}`}>
-      <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="#0b5f7e" strokeWidth={1.6} />
-      {last ? <circle cx={last[0]} cy={last[1]} r={2.4} fill="#0b5f7e" /> : null}
+      <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="#3fb6d8" strokeWidth={1.6} />
+      {last ? <circle cx={last[0]} cy={last[1]} r={2.4} fill="#3fb6d8" /> : null}
     </svg>
   );
 }
@@ -196,8 +196,8 @@ function Medios({ r }: { r: QrResumen }) {
               {
                 label: 'Escaneos',
                 data: r.medios.map((m) => m.esc),
-                backgroundColor: '#0b5f7ecc',
-                borderColor: '#0b5f7e',
+                backgroundColor: '#3fb6d8cc',
+                borderColor: '#3fb6d8',
                 borderWidth: 1,
                 maxBarThickness: 70,
               },
@@ -279,7 +279,7 @@ function Fila({ dia, valores, mx, total, horas }: { dia: string; valores: number
             key={i}
             title={`${dia} ${horas[i]}:00 · ${v} escaneos`}
             className="flex h-7 items-center justify-center rounded font-semibold"
-            style={{ background: `rgba(${BASE}, ${a.toFixed(3)})`, color: a > 0.55 ? '#fff' : '#073b52' }}
+            style={{ background: `rgba(${BASE}, ${a.toFixed(3)})`, color: a > 0.55 ? '#0d0f13' : '#eceff4' }}
           >
             {v || ''}
           </div>

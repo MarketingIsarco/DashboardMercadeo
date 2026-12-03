@@ -94,7 +94,7 @@ function dibujar(chart: Chart, o: PctLabelsOptions): void {
 
       // La barra lleva la etiqueta afuera, sobre el fondo de la tarjeta: son
       // barras cortas y el texto adentro quedaría partido.
-      ctx.fillStyle = '#4a4a63';
+      ctx.fillStyle = '#d5dae3';
       if (horizontal) {
         ctx.textAlign = 'left';
         ctx.fillText(texto, el.x + 6, el.y);

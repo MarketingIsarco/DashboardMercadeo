@@ -29,8 +29,8 @@ const PASO = 25;
 const PD = (id: number) => `https://isarco.pipedrive.com/deal/${id}`;
 
 const CHIP: Record<Gravedad, string> = {
-  roja: 'bg-red/10 text-[#9b2335]',
-  naranja: 'bg-[#fff4dc] text-[#8a5a00]',
+  roja: 'bg-red/10 text-[#ff7a8c]',
+  naranja: 'bg-[#3a2f17] text-[#f2b134]',
   azul: 'bg-cyan/10 text-accent',
 };
 const PUNTO: Record<Gravedad, string> = { roja: 'bg-red', naranja: 'bg-[#f2b134]', azul: 'bg-cyan' };
@@ -41,7 +41,7 @@ function NivelTag({ nivel }: { nivel: Nivel }) {
   return (
     <span
       className="whitespace-nowrap rounded-full px-2 py-px text-[10px] font-bold"
-      style={{ background: NIVEL_COLOR[nivel], color: i < 2 ? '#fff' : '#0f2433' }}
+      style={{ background: NIVEL_COLOR[nivel], color: i === 0 ? '#0d0f13' : '#eceff4' }}
     >
       {nivel}
     </span>
@@ -149,7 +149,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
                     className={`flex min-w-0 items-center justify-center text-[11px] font-bold transition-opacity ${
                       nivel && nivel !== n ? 'opacity-40' : ''
                     }`}
-                    style={{ flex: c, background: NIVEL_COLOR[n], color: i < 3 ? '#fff' : '#0f2433' }}
+                    style={{ flex: c, background: NIVEL_COLOR[n], color: i === 0 ? '#0d0f13' : '#eceff4' }}
                   >
                     {c / P.length > 0.03 ? c : ''}
                   </button>
@@ -210,7 +210,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
             <select
               value={nivel ?? ''}
               onChange={(e) => setNivel((e.target.value || null) as Nivel | null)}
-              className="rounded-lg border border-border bg-white px-2 py-1 text-xs text-text"
+              className="rounded-lg border border-border bg-panel2 px-2 py-1 text-xs text-text"
             >
               <option value="">Todas</option>
               {NIVELES.map((n) => (
@@ -227,7 +227,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar lead"
-            className="rounded-lg border border-border bg-white px-2 py-1 text-xs"
+            className="rounded-lg border border-border bg-panel2 px-2 py-1 text-xs"
           />
           {alarma ? (
             <button type="button" className="pill pill-on" onClick={() => setAlarma(null)}>
@@ -368,7 +368,7 @@ function Desglose({ p }: { p: LeadPrio }) {
                     <span
                       key={f.rotulo}
                       className={`rounded-md px-1.5 py-px text-[11px] font-semibold ${
-                        f.puntos < 0 ? 'bg-red/10 text-[#9b2335]' : 'bg-green/10 text-[#0b6e47]'
+                        f.puntos < 0 ? 'bg-red/10 text-[#ff7a8c]' : 'bg-green/10 text-[#5fe0a8]'
                       }`}
                     >
                       {f.puntos > 0 ? '+' : ''}

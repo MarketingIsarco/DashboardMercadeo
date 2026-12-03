@@ -72,7 +72,7 @@ function fmtAge(min: number): string {
 function ageColor(min: number, alpha: boolean): string {
   const s = alpha ? '66' : '';
   if (min < 1440) return `#12a56b${s}`;
-  if (min < 10080) return `#18a3c5${s}`;
+  if (min < 10080) return `#8fdcf0${s}`;
   if (min < 43200) return `#f2b134${s}`;
   return `#d6455a${s}`;
 }
@@ -83,8 +83,8 @@ function ageBucket(min: number): number {
 
 // Colores de etapa (7 etapas). Los 6 primeros vienen del HTML; añadimos un gris
 // para "Firma & Entrega", que el original no coloreaba.
-const STAGE_BG = ['#0b5f7e66', '#8a6bbf66', '#f2b13466', '#12a56b66', '#18a3c566', '#ff8a3d66', '#94a3b866'];
-const STAGE_BRD = ['#0b5f7e', '#8a6bbf', '#f2b134', '#12a56b', '#18a3c5', '#ff8a3d', '#94a3b8'];
+const STAGE_BG = ['#3fb6d866', '#8a6bbf66', '#f2b13466', '#12a56b66', '#8fdcf066', '#ff8a3d66', '#94a3b866'];
+const STAGE_BRD = ['#3fb6d8', '#8a6bbf', '#f2b134', '#12a56b', '#8fdcf0', '#ff8a3d', '#94a3b8'];
 
 interface PresentAdvisor {
   name: string;
@@ -287,9 +287,9 @@ function LeadsPorAsesor({ leads, ganados, advisors }: AsesoresProps) {
         data={{
           labels: advisors.map((a) => a.short),
           datasets: [
-            { label: 'Leads', data: rows.map((r) => r.l), backgroundColor: '#0b5f7e44', borderColor: '#0b5f7e', borderWidth: 2 },
+            { label: 'Leads', data: rows.map((r) => r.l), backgroundColor: '#3fb6d844', borderColor: '#3fb6d8', borderWidth: 2 },
             { label: 'Contactados', data: rows.map((r) => r.ct), backgroundColor: '#8a6bbf44', borderColor: '#8a6bbf', borderWidth: 2 },
-            { label: 'Citas', data: rows.map((r) => r.c), backgroundColor: '#18a3c544', borderColor: '#18a3c5', borderWidth: 2 },
+            { label: 'Citas', data: rows.map((r) => r.c), backgroundColor: '#8fdcf044', borderColor: '#8fdcf0', borderWidth: 2 },
             { label: 'Visitas', data: rows.map((r) => r.v), backgroundColor: '#12a56b44', borderColor: '#12a56b', borderWidth: 2 },
             { label: 'Sep+Cierres', data: rows.map((r) => r.g), backgroundColor: '#ff8a3d44', borderColor: '#ff8a3d', borderWidth: 2 },
           ],
@@ -344,11 +344,11 @@ function Cumplimiento({
         <div className="mb-2 flex flex-wrap gap-4 text-2xs text-muted">
           <span>
             Meta citas ({months} {months === 1 ? 'mes' : 'meses'}): <b className="text-text">{metaCitas}</b> · logradas{' '}
-            <b style={{ color: '#0b5f7e' }}>{kCitas}</b> ({pct(kCitas, metaCitas)}%)
+            <b style={{ color: '#3fb6d8' }}>{kCitas}</b> ({pct(kCitas, metaCitas)}%)
           </span>
           <span>
             Meta visitas: <b className="text-text">{metaVisitas}</b> · logradas{' '}
-            <b style={{ color: '#0e8a59' }}>{kVisitas}</b> ({pct(kVisitas, metaVisitas)}%)
+            <b style={{ color: '#2fd08f' }}>{kVisitas}</b> ({pct(kVisitas, metaVisitas)}%)
           </span>
         </div>
       ) : null}
@@ -357,7 +357,7 @@ function Cumplimiento({
           data={{
             labels: advisors.map((a) => a.short),
             datasets: [
-              { label: 'Citas agendadas', data: rows.map((r) => r.citas), backgroundColor: '#0b5f7e44', borderColor: '#0b5f7e', borderWidth: 2 },
+              { label: 'Citas agendadas', data: rows.map((r) => r.citas), backgroundColor: '#3fb6d844', borderColor: '#3fb6d8', borderWidth: 2 },
               { label: 'Visitas realizadas', data: rows.map((r) => r.vis), backgroundColor: '#12a56b66', borderColor: '#12a56b', borderWidth: 2 },
             ],
           }}
@@ -464,14 +464,14 @@ function TablaAsesor({ leads, ganados, advisors }: AsesoresProps) {
           header: 'C→Visita',
           align: 'right',
           cell: (r) => (
-            <span style={Number(r.tCV) > 60 ? { color: '#0e8a59', fontWeight: 700 } : undefined}>{r.tCV}%</span>
+            <span style={Number(r.tCV) > 60 ? { color: '#2fd08f', fontWeight: 700 } : undefined}>{r.tCV}%</span>
           ),
         },
         {
           header: 'V→Sep',
           align: 'right',
           cell: (r) => (
-            <span style={Number(r.tVS) > 20 ? { color: '#0e8a59', fontWeight: 700 } : undefined}>{r.tVS}%</span>
+            <span style={Number(r.tVS) > 20 ? { color: '#2fd08f', fontWeight: 700 } : undefined}>{r.tVS}%</span>
           ),
         },
         {
@@ -492,7 +492,7 @@ function AgeDistribution({ leads }: { leads: Lead[] }) {
   // La distribución sólo tiene sentido sobre leads abiertos, como el original.
   const open = leads.filter(isAbierto);
   const buckets = ['< 1 hora', '1h–24h', '1–7 días', '7–30 días', '30d+'];
-  const colors = ['#12a56b', '#18a3c5', '#f2b134', '#e0662b', '#d6455a'];
+  const colors = ['#12a56b', '#8fdcf0', '#f2b134', '#e0662b', '#d6455a'];
   const counts = [0, 0, 0, 0, 0];
   open.forEach((l) => {
     counts[ageBucket(ageMinutes(l))] += 1;
@@ -597,13 +597,13 @@ function AgingTable({ leads, advisors }: { leads: Lead[]; advisors: PresentAdvis
       columns={[
         { header: 'Asesor', cell: (r) => <b>{r.name}</b> },
         { header: 'Abiertos', cell: (r) => r.total, align: 'right' },
-        { header: '<1h', cell: (r) => <span style={{ color: '#0e8a59' }}>{r.bucks[0]}</span>, align: 'right' },
-        { header: '1h–24h', cell: (r) => <span style={{ color: '#18a3c5' }}>{r.bucks[1]}</span>, align: 'right' },
+        { header: '<1h', cell: (r) => <span style={{ color: '#2fd08f' }}>{r.bucks[0]}</span>, align: 'right' },
+        { header: '1h–24h', cell: (r) => <span style={{ color: '#8fdcf0' }}>{r.bucks[1]}</span>, align: 'right' },
         { header: '1–7d', cell: (r) => <span style={{ color: '#f2b134' }}>{r.bucks[2]}</span>, align: 'right' },
         { header: '7–30d', cell: (r) => <span style={{ color: '#e0662b' }}>{r.bucks[3]}</span>, align: 'right' },
         { header: '30d+', cell: (r) => <span style={{ color: '#d6455a' }}>{r.bucks[4]}</span>, align: 'right' },
         { header: 'Promedio', cell: (r) => <b style={{ color: ageColor(r.avg, false) }}>{fmtAge(r.avg)}</b>, align: 'right' },
-        { header: 'Más reciente', cell: (r) => <span style={{ color: '#0e8a59' }}>{fmtAge(r.min)}</span>, align: 'right' },
+        { header: 'Más reciente', cell: (r) => <span style={{ color: '#2fd08f' }}>{fmtAge(r.min)}</span>, align: 'right' },
         { header: 'Más antiguo', cell: (r) => <span style={{ color: '#d6455a' }}>{fmtAge(r.max)}</span>, align: 'right' },
       ]}
     />
