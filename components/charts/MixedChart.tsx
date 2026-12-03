@@ -1,7 +1,7 @@
 'use client';
 
 import type { ChartData, ChartOptions } from 'chart.js';
-import { Chart } from 'react-chartjs-2';
+import { Chart } from '@/components/charts/themed';
 
 /** Un chart que combina barras y líneas en los mismos ejes. */
 export type MixedType = 'bar' | 'line';

@@ -25,7 +25,7 @@ import type { FilterState } from '@/lib/selectors';
 export const QR_GRUPOS = ['Inari 101', 'Tinguazul', 'Isarco Inmobiliaria', 'Otros'] as const;
 export type QrGrupo = (typeof QR_GRUPOS)[number];
 export const QR_GRUPO_COLOR: Record<QrGrupo, string> = {
-  'Inari 101': '#3fb6d8',
+  'Inari 101': '#0b5f7e',
   Tinguazul: '#f2b134',
   'Isarco Inmobiliaria': '#12a56b',
   Otros: '#94a3b8',

@@ -3,8 +3,9 @@
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import logoIsarco from '@/public/isarco-logo.png';
+import logoIsarcoNegativo from '@/public/isarco-logo-negativo.png';
 import { FilterBar } from '@/components/FilterBar';
-import { ensureChartsRegistered } from '@/components/charts/setup';
+import { aplicarTemaGraficas, ensureChartsRegistered } from '@/components/charts/setup';
 import { ComercialInmTab } from '@/components/tabs/ComercialInmTab';
 import { ComercialTab } from '@/components/tabs/ComercialTab';
 import { ComparativoTab } from '@/components/tabs/ComparativoTab';
@@ -20,6 +21,8 @@ import {
 } from '@/lib/selectors';
 import type { FilterState, TabProps } from '@/lib/selectors';
 import type { DashboardData } from '@/lib/types';
+import { aplicarTema, temaActual } from '@/lib/tema';
+import type { Tema } from '@/lib/tema';
 
 ensureChartsRegistered();
 
@@ -47,6 +50,16 @@ export function DashboardShell() {
   const [refreshing, setRefreshing] = useState(false);
   const [tab, setTab] = useState<TabId>('resultados');
   const [filters, setFilters] = useState<FilterState>(defaultFilters);
+  // El claro es el estándar; el script de `app/layout.tsx` ya dejó puesta la
+  // clase del tema guardado antes de pintar. Aquí sólo se lee y se cambia.
+  const [tema, setTema] = useState<Tema>('claro');
+  useEffect(() => setTema(temaActual()), []);
+  const cambiarTema = useCallback(() => {
+    const t: Tema = temaActual() === 'oscuro' ? 'claro' : 'oscuro';
+    aplicarTema(t);
+    aplicarTemaGraficas();
+    setTema(t);
+  }, []);
 
   const load = useCallback(async (force: boolean) => {
     force ? setRefreshing(true) : setLoading(true);
@@ -96,22 +109,20 @@ export function DashboardShell() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 flex items-center gap-4 bg-grad-head px-6 py-3 border-b border-border shadow-[0_8px_24px_-10px_rgba(0,0,0,0.7)]">
-        <span className="flex shrink-0 items-center rounded-[14px] bg-white px-3.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.25)]">
-          <Image
-            src={logoIsarco}
-            alt="ISARCO"
-            priority
-            className="h-9 w-auto shrink-0"
-            sizes="120px"
-          />
+      <header className="sticky top-0 z-40 flex items-center gap-4 bg-grad-head px-6 py-3 shadow-[0_8px_24px_-10px_rgba(5,39,58,0.6)]">
+        {/* Claro: logo a color sobre su caja blanca. Oscuro: logo negativo, sin caja. */}
+        <span className="flex shrink-0 items-center rounded-[14px] bg-white px-3.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.25)] dark:hidden">
+          <Image src={logoIsarco} alt="ISARCO" priority className="h-9 w-auto shrink-0" sizes="120px" />
+        </span>
+        <span className="hidden shrink-0 items-center dark:flex">
+          <Image src={logoIsarcoNegativo} alt="ISARCO" priority className="h-11 w-auto shrink-0" sizes="160px" />
         </span>
 
         <span aria-hidden className="h-9 w-px shrink-0 bg-white/20" />
 
         <div className="flex-1">
           <h1 className="text-xl font-extrabold tracking-[0.2px] text-white">Dashboard Comercial</h1>
-          <p className="mt-0.5 text-xs font-medium text-dim">
+          <p className="mt-0.5 text-xs font-medium text-[#b9dbe8]">
             Pipeline CRM en vivo desde Pipedrive
             {data ? ` · ${data.total.toLocaleString('es-CO')} leads` : ''}
           </p>
@@ -127,6 +138,16 @@ export function DashboardShell() {
             {data.stale ? ' · datos en caché' : ''}
           </span>
         ) : null}
+
+        <button
+          type="button"
+          onClick={cambiarTema}
+          aria-pressed={tema === 'oscuro'}
+          title={tema === 'oscuro' ? 'Volver al modo claro' : 'Ver en modo oscuro'}
+          className="cursor-pointer rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
+        >
+          {tema === 'oscuro' ? '☀ Modo claro' : '☾ Modo oscuro'}
+        </button>
 
         <button
           type="button"
@@ -198,7 +219,7 @@ export function DashboardShell() {
                 Mostrando datos en caché — la última actualización falló: {error}
               </p>
             ) : null}
-            <TabView data={data} filtered={filtered} ganados={ganados} filters={filters} meta={data.meta} Active={Active} />
+            <TabView key={tema} data={data} filtered={filtered} ganados={ganados} filters={filters} meta={data.meta} Active={Active} />
           </>
         ) : null}
       </main>

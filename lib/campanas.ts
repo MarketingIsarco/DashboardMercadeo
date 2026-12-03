@@ -121,7 +121,7 @@ export type Tramo = (typeof TRAMOS)[number];
 export const TRAMO_COLOR: Record<Tramo, string> = {
   'Visita o más': '#12a56b',
   Cita: '#f2b134',
-  'En gestión': '#3fb6d8',
+  'En gestión': '#0b5f7e',
   'Perdido sin cita': '#e57c8c',
 };
 

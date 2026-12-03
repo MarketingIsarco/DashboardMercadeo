@@ -1,4 +1,5 @@
 import { tasasDesdeInteresado } from '@/lib/config/negocio';
+import { tc } from '@/lib/tema';
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
@@ -66,7 +67,7 @@ export function TasasMercado({
         {tasas.map((t, i) => (
           <div
             key={t.etapa}
-            className="rounded-lg border border-[#2e3440] bg-card px-3 py-2"
+            className="rounded-lg border border-[#e2e8f0] dark:border-[#2e3440] bg-card px-3 py-2"
             // El color del paso va en el borde izquierdo y en la cifra. Sólo en
             // la cifra se perdía en la retícula; sólo en el borde no se asocia
             // con el número.
@@ -75,7 +76,7 @@ export function TasasMercado({
             <div className="flex items-center gap-1.5">
               <span
                 className="text-[10px] font-bold tabular-nums"
-                style={{ color: t.color }}
+                style={{ color: tc(t.color) }}
               >
                 {i + 1}
               </span>
@@ -87,20 +88,20 @@ export function TasasMercado({
             {ambos ? (
               <div className="mt-1 flex items-baseline gap-3">
                 <span>
-                  <span className="text-[19px] font-extrabold leading-none" style={{ color: t.color }}>
+                  <span className="text-[19px] font-extrabold leading-none" style={{ color: tc(t.color) }}>
                     {pct(t.digital)}%
                   </span>
                   <span className="ml-1 text-[10px] text-muted">dig.</span>
                 </span>
                 <span>
-                  <span className="text-[19px] font-extrabold leading-none" style={{ color: t.color }}>
+                  <span className="text-[19px] font-extrabold leading-none" style={{ color: tc(t.color) }}>
                     {pct(t.noDigital)}%
                   </span>
                   <span className="ml-1 text-[10px] text-muted">no dig.</span>
                 </span>
               </div>
             ) : (
-              <div className="mt-1 text-[26px] font-extrabold leading-none" style={{ color: t.color }}>
+              <div className="mt-1 text-[26px] font-extrabold leading-none" style={{ color: tc(t.color) }}>
                 {pct(digital ? t.digital : t.noDigital)}%
               </div>
             )}

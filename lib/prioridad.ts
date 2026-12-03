@@ -1,3 +1,4 @@
+import { esOscuro } from '@/lib/tema';
 import { CONSTRUCTORA_IDX, ROTTEN_DAYS, STAGES } from '@/lib/config/negocio';
 import { STATUS_OPEN } from '@/lib/types';
 import type { Lead, PrioSenales } from '@/lib/types';
@@ -45,13 +46,35 @@ export const UMBRAL_PROBABLE = 55;
 
 /** Escala secuencial de un solo tono (azul petróleo), de mayor a menor. */
 export const NIVEL_COLOR: Record<Nivel, string> = {
-  // Sobre fondo oscuro la intensidad es brillo: el más probable es el más claro.
+  'Muy probable': '#073b52',
+  Probable: '#0b5f7e',
+  Neutro: '#18a3c5',
+  'Poco probable': '#8fc9da',
+  'Muy poco probable': '#c5d3db',
+};
+
+/**
+ * En el tema oscuro la intensidad es brillo: el más probable es el más claro
+ * y la escala se apaga hacia "Muy poco probable". En el claro es al revés.
+ */
+const NIVEL_COLOR_OSCURO: Record<Nivel, string> = {
   'Muy probable': '#3fb6d8',
   Probable: '#2b8db0',
   Neutro: '#246a84',
   'Poco probable': '#36424e',
   'Muy poco probable': '#272d36',
 };
+
+export function nivelColor(n: Nivel): string {
+  return esOscuro() ? NIVEL_COLOR_OSCURO[n] : NIVEL_COLOR[n];
+}
+
+/** Texto sobre el color del nivel. */
+export function nivelTexto(n: Nivel): string {
+  const i = NIVELES.indexOf(n);
+  if (esOscuro()) return i === 0 ? '#0d0f13' : '#eceff4';
+  return i < 2 ? '#fff' : '#0f2433';
+}
 
 /** Puntos de etapa por índice de `STAGES`. */
 const PUNTOS_ETAPA = [4, 10, 18, 26, 33, 35];

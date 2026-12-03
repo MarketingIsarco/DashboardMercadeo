@@ -30,7 +30,7 @@ export const DESFASE_LABEL: Record<Desfase, string> = {
 };
 
 export const DESFASE_COLOR: Record<Desfase, string> = {
-  0: '#3fb6d8',
+  0: '#0b5f7e',
   1: '#ff8a3d',
   2: '#f2b134',
 };

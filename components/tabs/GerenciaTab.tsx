@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Bar, Doughnut, Line } from 'react-chartjs-2';
+import { Bar, Doughnut, Line } from '@/components/charts/themed';
 import { ChartBox } from '@/components/charts/ChartBox';
 import { MixedChart } from '@/components/charts/MixedChart';
 import type { MixedData, MixedOptions } from '@/components/charts/MixedChart';
@@ -31,6 +31,7 @@ import { applyFilters, isAbierto, isPerdido, mesGanado } from '@/lib/selectors';
 import type { FilterState, TabProps } from '@/lib/selectors';
 import { STATUS_LOST, STATUS_WON } from '@/lib/types';
 import type { ActivityDay, DashboardData, Lead, Meeting, Meta } from '@/lib/types';
+import { esOscuro, tc } from '@/lib/tema';
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
@@ -53,8 +54,8 @@ const DIAS_CORTOS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
 /** Una línea por asesor. 12 colores: hoy son 11 asesores y crecen sin avisar. */
 const ADVISOR_COLORS = [
-  '#2f86c4', '#f2b134', '#3fb6d8', '#12a56b', '#ff7a8c', '#8e5df2',
-  '#7fd6ea', '#ff8a3d', '#5fd8a5', '#e0662b', '#a3acba', '#db2777',
+  '#073b52', '#f2b134', '#0b5f7e', '#12a56b', '#b8324a', '#8e5df2',
+  '#7fd6ea', '#ff8a3d', '#5fd8a5', '#e0662b', '#64748b', '#db2777',
 ];
 
 /** Últimos `n` meses `YYYY-MM` terminando en el mes de `today`, en orden. */
@@ -212,8 +213,8 @@ function Tendencia({ leads, ganados, today }: { leads: Lead[]; ganados: Lead[]; 
         type: 'bar',
         label: 'Leads',
         data: leadsPorMes,
-        backgroundColor: '#3fb6d844',
-        borderColor: '#3fb6d8',
+        backgroundColor: '#0b5f7e44',
+        borderColor: '#0b5f7e',
         borderWidth: 2,
         order: 2,
       },
@@ -340,7 +341,7 @@ function AlertasAsesor({ open, advisors, today }: { open: Lead[]; advisors: stri
         {
           header: 'Al día',
           align: 'right',
-          cell: (r) => <span className="font-semibold text-[#2fd08f]">{r.counts.aldia || '–'}</span>,
+          cell: (r) => <span className="font-semibold text-[#0e8a59] dark:text-[#2fd08f]">{r.counts.aldia || '–'}</span>,
         },
         {
           header: 'Gestión vencida',
@@ -356,7 +357,7 @@ function AlertasAsesor({ open, advisors, today }: { open: Lead[]; advisors: stri
           header: '% Vencido',
           align: 'right',
           cell: (r) => (
-            <b style={{ color: semaforo(r.pctVencido).color }}>{r.pctVencido}%</b>
+            <b style={{ color: tc(semaforo(r.pctVencido).color) }}>{r.pctVencido}%</b>
           ),
         },
         {
@@ -366,7 +367,7 @@ function AlertasAsesor({ open, advisors, today }: { open: Lead[]; advisors: stri
             return (
               <span
                 className="whitespace-nowrap rounded-full px-2 py-0.5 text-2xs font-semibold"
-                style={{ background: `${s.color}22`, color: s.color }}
+                style={{ background: tc(`${s.color}22`), color: tc(s.color) }}
               >
                 {s.label}
               </span>
@@ -421,13 +422,13 @@ function DetalleVencidos({
         { header: 'Creación', cell: ({ l }) => <span className="text-dim">{l.date}</span> },
         {
           header: 'Próxima actividad',
-          cell: ({ l }) => <span className="font-semibold text-[#f2b134]">{l.nextActivity}</span>,
+          cell: ({ l }) => <span className="font-semibold text-[#b7791f] dark:text-[#f2b134]">{l.nextActivity}</span>,
         },
         {
           header: 'Días vencido',
           align: 'right',
           cell: ({ dias }) => (
-            <b style={{ color: diasColor(dias) }}>{dias}d</b>
+            <b style={{ color: tc(diasColor(dias)) }}>{dias}d</b>
           ),
         },
         { header: 'Campaña', cell: ({ l }) => <span className="text-2xs text-dim">{campaigns[l.campaign] ?? '–'}</span> },
@@ -516,11 +517,11 @@ const CORTES_VELOCIDAD_H = [1, 6, 12, 24];
  * desaparecen en texto pequeño).
  */
 const BANDAS_VELOCIDAD = [
-  { label: 'Menos de 1 h', corto: '< 1 h', color: '#12a56b', texto: '#2fd08f' },
-  { label: '1 a 6 h', corto: '1 a 6 h', color: '#9be3c3', texto: '#9bd35a' },
-  { label: '6 a 12 h', corto: '6 a 12 h', color: '#f2b134', texto: '#f2b134' },
+  { label: 'Menos de 1 h', corto: '< 1 h', color: '#12a56b', texto: '#0e8a59' },
+  { label: '1 a 6 h', corto: '1 a 6 h', color: '#9be3c3', texto: '#65a30d' },
+  { label: '6 a 12 h', corto: '6 a 12 h', color: '#f2b134', texto: '#b7791f' },
   { label: '12 a 24 h', corto: '12 a 24 h', color: '#ffb27a', texto: '#c4561f' },
-  { label: 'Más de 24 h', corto: '> 24 h', color: '#d6455a', texto: '#ff7a8c' },
+  { label: 'Más de 24 h', corto: '> 24 h', color: '#d6455a', texto: '#c23a4f' },
 ];
 
 interface ContactoRow {
@@ -832,7 +833,7 @@ function AccionesDiarias({
                   font: { size: 9 },
                   // Sábados y domingos en gris claro: el valle del fin de
                   // semana se lee sin tener que contar días.
-                  color: (ctx) => (esFinDeSemana(ctx.index) ? '#5a6272' : TICK_COLOR),
+                  color: (ctx) => (esFinDeSemana(ctx.index) ? '#c3c3d1' : TICK_COLOR),
                 },
               },
               y: {
@@ -1082,7 +1083,7 @@ function TablaAsesores({
             align: 'right' as const,
             cell: (r: ContactoRow) =>
               r.conteo[i] ? (
-                <b style={{ color: b.texto }}>{num(r.conteo[i])}</b>
+                <b style={{ color: tc(b.texto) }}>{num(r.conteo[i])}</b>
               ) : (
                 <span className="text-muted">0</span>
               ),
@@ -1125,9 +1126,9 @@ const ROJO_TARDIO = BANDAS_VELOCIDAD[BANDAS_VELOCIDAD.length - 1].texto;
 type FiltroEstado = 'todos' | 'abiertos';
 
 function estadoTrato(l: Lead): { label: string; color: string } {
-  if (l.status === STATUS_WON) return { label: 'Ganado', color: '#2fd08f' };
+  if (l.status === STATUS_WON) return { label: 'Ganado', color: '#0e8a59' };
   if (l.status === STATUS_LOST) return { label: 'Perdido', color: '#94a3b8' };
-  return { label: 'Abierto', color: '#2f86c4' };
+  return { label: 'Abierto', color: '#073b52' };
 }
 
 function ContactoTardio({ leads, advisors }: { leads: Lead[]; advisors: string[] }) {
@@ -1176,7 +1177,7 @@ function ContactoTardio({ leads, advisors }: { leads: Lead[]; advisors: string[]
             Tratos atendidos en más de {UMBRAL_TARDIO_H} h
           </h3>
           <p className="text-2xs text-muted">
-            <b style={{ color: ROJO_TARDIO }}>{num(tardios.length)} tratos</b> recibieron su primera
+            <b style={{ color: tc(ROJO_TARDIO) }}>{num(tardios.length)} tratos</b> recibieron su primera
             actividad más de {UMBRAL_TARDIO_H} h después de entrar al CRM ({num(abiertos)} siguen
             abiertos) · es el detalle de la columna &gt; {UMBRAL_TARDIO_H} h del resumen, acreditado a
             quien <b>creó</b> esa primera actividad · del más lento al más rápido
@@ -1236,7 +1237,7 @@ function ContactoTardio({ leads, advisors }: { leads: Lead[]; advisors: string[]
           {
             header: 'Proyecto',
             cell: (l) => (
-              <span style={{ color: PROJECT_COLORS[l.project] ?? undefined }}>
+              <span style={{ color: tc(PROJECT_COLORS[l.project] ?? undefined) }}>
                 {PROJECTS[l.project] ?? `#${l.project}`}
               </span>
             ),
@@ -1255,14 +1256,14 @@ function ContactoTardio({ leads, advisors }: { leads: Lead[]; advisors: string[]
           {
             header: 'Primer contacto',
             align: 'right',
-            cell: (l) => <b style={{ color: ROJO_TARDIO }}>{fmtHoras(l.firstContactHours!)}</b>,
+            cell: (l) => <b style={{ color: tc(ROJO_TARDIO) }}>{fmtHoras(l.firstContactHours!)}</b>,
           },
           { header: 'Etapa', cell: (l) => STAGES[l.stage] ?? '—' },
           {
             header: 'Estado',
             cell: (l) => {
               const e = estadoTrato(l);
-              return <span style={{ color: e.color }} className="font-semibold">{e.label}</span>;
+              return <span style={{ color: tc(e.color) }} className="font-semibold">{e.label}</span>;
             },
           },
         ]}
@@ -1297,7 +1298,7 @@ function IconoCruce({ size = 12 }: { size?: number }) {
       height={size}
       viewBox="0 0 16 16"
       aria-hidden
-      style={{ display: 'inline-block', verticalAlign: '-1px', color: CRUCE_COLOR }}
+      style={{ display: 'inline-block', verticalAlign: '-1px', color: tc(CRUCE_COLOR) }}
     >
       <path
         d="M8 1.6 15 14H1L8 1.6Z"
@@ -1334,7 +1335,7 @@ function BannerCruces({ total, cruces }: { total: number; cruces: Map<number, Cr
   return (
     <div
       className="mb-3 flex items-start gap-2 rounded-lg border px-3 py-2 text-2xs"
-      style={{ borderColor: `${CRUCE_COLOR}55`, background: `${CRUCE_COLOR}12` }}
+      style={{ borderColor: tc(`${CRUCE_COLOR}55`), background: tc(`${CRUCE_COLOR}12`) }}
       role="status"
     >
       <span className="mt-px">
@@ -1369,10 +1370,10 @@ function BotonCruce({
       aria-expanded={abierto}
       title={`${fraseCruce(cruce)}. Click para ver el detalle.`}
       className="flex items-center gap-0.5 rounded px-1 py-0.5 transition-colors hover:bg-accent-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/30"
-      style={abierto ? { background: `${CRUCE_COLOR}22` } : undefined}
+      style={abierto ? { background: tc(`${CRUCE_COLOR}22`) } : undefined}
     >
       <IconoCruce />
-      <span className="text-2xs font-bold" style={{ color: CRUCE_COLOR }}>
+      <span className="text-2xs font-bold" style={{ color: tc(CRUCE_COLOR) }}>
         {cruce.count.toLocaleString('es-CO')}
       </span>
     </button>
@@ -1390,7 +1391,7 @@ function DetalleCruce({ cruce, onCerrar }: { cruce: CruceAsesor; onCerrar: () =>
   return (
     <div
       className="mt-3 rounded-xl border p-3"
-      style={{ borderColor: `${CRUCE_COLOR}55`, background: `${CRUCE_COLOR}0d` }}
+      style={{ borderColor: tc(`${CRUCE_COLOR}55`), background: tc(`${CRUCE_COLOR}0d`) }}
     >
       <div className="mb-2 flex items-start justify-between gap-3">
         <p className="text-2xs text-dim">
@@ -1416,7 +1417,7 @@ function DetalleCruce({ cruce, onCerrar }: { cruce: CruceAsesor; onCerrar: () =>
             cell: (t) => (
               <span
                 className="font-semibold"
-                style={{ color: PROJECT_COLORS[t.project] ?? CRUCE_COLOR }}
+                style={{ color: tc(PROJECT_COLORS[t.project] ?? CRUCE_COLOR) }}
               >
                 {PROJECTS[t.project] ?? `#${t.project}`}
               </span>
@@ -1427,7 +1428,7 @@ function DetalleCruce({ cruce, onCerrar }: { cruce: CruceAsesor; onCerrar: () =>
           {
             header: 'Actividades',
             align: 'right',
-            cell: (t) => <b style={{ color: CRUCE_COLOR }}>{t.count.toLocaleString('es-CO')}</b>,
+            cell: (t) => <b style={{ color: tc(CRUCE_COLOR) }}>{t.count.toLocaleString('es-CO')}</b>,
           },
           { header: 'Última gestión', align: 'right', cell: (t) => fechaCorta(t.ultima) },
         ]}
@@ -1569,13 +1570,16 @@ function filtrarReuniones(data: DashboardData, filters: FilterState, meta: Meta)
 }
 
 /**
- * Rojo (poca actividad) → amarillo → verde (mucha), mezclado un 45 % hacia
- * el grafito de la tarjeta para que el número claro se lea encima. Es la misma
- * escala de color del dashboard original, apagada para el modo oscuro.
+ * Rojo (poca actividad) → amarillo → verde (mucha), aclarado un 45 % hacia
+ * blanco para que el número siga siendo legible encima. Es la misma escala del
+ * dashboard original, así que las celdas se leen igual que en el HTML.
  */
 function heatColor(v: number, max: number): string {
   const t = v / max;
-  const mix = (c: number) => Math.round(c * 0.55 + 21 * 0.45);
+  // Claro: se aclara un 45 % hacia blanco. Oscuro: se apaga un 45 % hacia el
+  // grafito de la tarjeta y el número va claro encima.
+  const oscuro = esOscuro();
+  const mix = (c: number) => Math.round(oscuro ? c * 0.55 + 21 * 0.45 : c + (255 - c) * 0.45);
 
   if (t <= 0.5) {
     const k = t / 0.5;
@@ -1629,9 +1633,9 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
   const columnas = [...horas, 'Sin hora'];
   const sinHora = columnas.length - 1;
 
-  const th = 'border border-border bg-[#1b1f27] px-1.5 py-1 text-center text-2xs font-bold text-dim whitespace-nowrap';
+  const th = 'border border-border bg-[#f3f6fa] dark:bg-[#1b1f27] px-1.5 py-1 text-center text-2xs font-bold text-dim whitespace-nowrap';
   const totalCell = 'border border-border bg-bg px-1.5 py-1 text-center text-xs font-extrabold';
-  const dashed = { borderLeft: '2px dashed #2e3440' };
+  const dashed = { borderLeft: tc('2px dashed #e2e5ef') };
 
   return (
     // Siete filas fijas: nunca hay scroll vertical. El horizontal sí aparece en
@@ -1652,7 +1656,7 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
         <tbody>
           {DIAS.map((dia, d) => (
             <tr key={dia}>
-              <th className={`${th} sticky left-0 z-10 ${d >= 5 ? '!bg-[#1d2a33] text-accent' : ''}`}>{dia}</th>
+              <th className={`${th} sticky left-0 z-10 ${d >= 5 ? 'bg-accent-soft dark:!bg-[#1d2a33] dark:text-accent' : ''}`}>{dia}</th>
               {heat.grid[d].map((v, c) => (
                 <td
                   key={c}
@@ -1661,7 +1665,7 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
                   } ${c === sinHora ? 'opacity-75' : ''}`}
                   style={{
                     ...(c === sinHora ? dashed : {}),
-                    background: v ? heatColor(v, heat.max) : undefined,
+                    background: tc(v ? heatColor(v, heat.max) : undefined),
                   }}
                 >
                   {v || ''}
@@ -1681,7 +1685,7 @@ function MapaCalorReuniones({ meetings }: { meetings: Meeting[] }) {
                 {v || ''}
               </td>
             ))}
-            <td className="border-2 border-accent bg-accent px-1.5 py-1 text-center text-xs font-black text-bg">
+            <td className="border-2 border-accent bg-accent px-1.5 py-1 text-center text-xs font-black text-white dark:text-bg">
               {heat.total}
             </td>
           </tr>

@@ -219,7 +219,7 @@ export const CRM_UTC_OFFSET_HOURS = -5;
 
 /** Paleta por índice de `PROJECTS`. */
 export const PROJECT_COLORS = [
-  '#3fb6d8', '#f2b134', '#8a6bbf', '#8fdcf0',
+  '#0b5f7e', '#f2b134', '#8a6bbf', '#18a3c5',
   '#12a56b', '#ff8a3d', '#d6455a', '#94a3b8',
 ];
 
@@ -735,8 +735,8 @@ export const PERFIL_SESGO_PCT = 40;
 
 /** Paleta de las categorías de perfil. 12 tonos, se repite si hacen falta más. */
 export const PERFIL_COLORS = [
-  '#ff8a3d', '#3fb6d8', '#8fdcf0', '#f2b134', '#a58be0', '#12a56b',
-  '#d6455a', '#5b8def', '#ffb27a', '#9be3c3', '#c7b2fb', '#a3acba',
+  '#ff8a3d', '#0b5f7e', '#18a3c5', '#f2b134', '#6d4fa8', '#12a56b',
+  '#d6455a', '#5b8def', '#ffb27a', '#9be3c3', '#c7b2fb', '#64748b',
 ];
 
 export const SIN_PERFIL = 'Sin diligenciar';
@@ -785,8 +785,8 @@ export interface TasaMercado {
 }
 
 export const TASAS_MERCADO: TasaMercado[] = [
-  { etapa: 'Contactado', corto: 'Contacto', digital: 67, noDigital: 95, color: '#3fb6d8' },
-  { etapa: 'Cita agendada', corto: 'Cita', digital: 20, noDigital: 80, color: '#8fdcf0' },
+  { etapa: 'Contactado', corto: 'Contacto', digital: 67, noDigital: 95, color: '#0b5f7e' },
+  { etapa: 'Cita agendada', corto: 'Cita', digital: 20, noDigital: 80, color: '#18a3c5' },
   { etapa: 'Visitado', corto: 'Visita', digital: 55, noDigital: 95, color: '#f2b134' },
   { etapa: 'Negociación', corto: 'Negociación', digital: 25, noDigital: 28, color: '#d6455a' },
   { etapa: 'Separación', corto: 'Separación', digital: 67, noDigital: 77, color: '#12a56b' },
@@ -958,23 +958,23 @@ export const SOURCE_COLORS: Record<string, string> = {
   Whatsapp: '#25d366',
   WhatsApp: '#25d366',
   'Sala de Negocios': '#e0662b',
-  'Pagina Web': '#3fb6d8',
-  'Pág. Web': '#3fb6d8',
+  'Pagina Web': '#0b5f7e',
+  'Pág. Web': '#0b5f7e',
   Google: '#ea4335',
   Referidos: '#8a6bbf',
   'Redes Sociales': '#ec4899',
   'Activaciones de marca': '#1f9e8f',
-  Broker: '#a58be0',
+  Broker: '#6d4fa8',
   'Valla Comercial': '#5fd8a5',
   'Campaña Email': '#5b8def',
   'Finca Raiz': '#f2b134',
   Proppit: '#10b981',
-  'Por definir': '#a3acba',
+  'Por definir': '#64748b',
 };
 export const SOURCE_FALLBACK = '#94a3b8';
 
 export const ADVISOR_COLORS = [
-  '#e1306c', '#1877f2', '#25d366', '#f2b134', '#3fb6d8',
+  '#e1306c', '#1877f2', '#25d366', '#f2b134', '#0b5f7e',
   '#ea4335', '#8a6bbf', '#1f9e8f', '#e0662b', '#5b8def', '#5fd8a5',
 ];
 
@@ -998,8 +998,8 @@ export const LOSS_GROUP_LABEL: Record<LossGroup, string> = {
 export const LOSS_GROUP_COLORS: Record<LossGroup, string> = {
   Contactabilidad: '#d6455a',
   Interes: '#f2b134',
-  Producto: '#3fb6d8',
-  'Mal segmento': '#8fdcf0',
+  Producto: '#0b5f7e',
+  'Mal segmento': '#18a3c5',
   Otro: '#94a3b8',
 };
 

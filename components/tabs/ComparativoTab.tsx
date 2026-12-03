@@ -28,6 +28,7 @@ import type { Cohorte, Scope } from '@/lib/cohortes';
 import { fmtCOP, monthLabel } from '@/lib/format';
 import { availableMonths } from '@/lib/selectors';
 import type { TabProps } from '@/lib/selectors';
+import { tc } from '@/lib/tema';
 
 /**
  * ─────────────────────────────────────────────────────────────────────────────
@@ -80,7 +81,7 @@ const HEAT: Record<number, string> = {
 
 function Delta({ v }: { v: ReturnType<typeof variacion> }) {
   if (!v) return <span className="text-muted">—</span>;
-  const cls = v.plano ? 'text-muted' : v.bueno ? 'text-[#2fd08f]' : 'text-red';
+  const cls = v.plano ? 'text-muted' : v.bueno ? 'text-[#0e8a59] dark:text-[#2fd08f]' : 'text-red';
   const flecha = v.plano ? '→' : v.pct > 0 ? '↑' : '↓';
   return (
     <span className={`font-semibold ${cls}`}>
@@ -597,7 +598,7 @@ function Embudo({
                     />
                     <span
                       className={`absolute top-[2px] text-2xs font-semibold ${
-                        dentro ? 'text-bg' : 'text-dim'
+                        dentro ? 'text-white dark:text-bg' : 'text-dim'
                       }`}
                       style={
                         dentro

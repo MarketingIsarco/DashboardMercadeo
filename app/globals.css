@@ -3,22 +3,82 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+  --c-bg: 238 242 247;
+  --c-card: 255 255 255;
+  --c-panel2: 243 246 250;
+  --c-border: 226 232 240;
+  --c-text: 28 39 51;
+  --c-dim: 100 116 139;
+  --c-muted: 148 163 184;
+  --c-indigo: 11 95 126;
+  --c-gold: 183 121 31;
+  --c-cyan: 24 163 197;
+  --c-green: 18 165 107;
+  --c-red: 214 69 90;
+  --c-orange: 255 138 61;
+  --c-grid: 238 242 246;
+  --c-accent: 11 95 126;
+  --c-accent-2: 24 163 197;
+  --c-accent-d: 7 59 82;
+  --c-accent-soft: #0b5f7e14;
+  --c-accent-border: #0b5f7eaa;
+  --c-accent-tint: #0b5f7e06;
+  --grad: linear-gradient(135deg, #073b52 0%, #0b5f7e 55%, #18a3c5 100%);
+  --grad-head: linear-gradient(120deg, #05273a 0%, #0b4b66 60%, #0f6d8c 100%);
+  --sh-panel: 0 10px 30px -12px rgba(7, 59, 82, 0.25);
+  --sh-soft: 0 4px 14px -8px rgba(7, 59, 82, 0.2);
+  --sh-tab: 0 8px 18px -6px rgba(11, 95, 126, 0.7);
+  --page-bg:
+    radial-gradient(1100px 500px at 8% -5%, rgba(24, 163, 197, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(11, 95, 126, 0.1), transparent 60%),
+    #eef2f7;
+  --scroll: #c4cfdb;
+}
+
+/* Modo oscuro "Grafito neutro": opcional, lo activa el botón del encabezado. */
+.dark {
   color-scheme: dark;
+  --c-bg: 13 15 19;
+  --c-card: 21 24 30;
+  --c-panel2: 27 31 39;
+  --c-border: 38 43 53;
+  --c-text: 236 239 244;
+  --c-dim: 163 172 186;
+  --c-muted: 125 134 150;
+  --c-indigo: 63 182 216;
+  --c-gold: 242 177 52;
+  --c-cyan: 24 163 197;
+  --c-green: 47 208 143;
+  --c-red: 255 107 127;
+  --c-orange: 255 138 61;
+  --c-grid: 35 40 51;
+  --c-accent: 63 182 216;
+  --c-accent-2: 24 163 197;
+  --c-accent-d: 17 19 24;
+  --c-accent-soft: #3fb6d81f;
+  --c-accent-border: #3fb6d899;
+  --c-accent-tint: #3fb6d80d;
+  --grad: linear-gradient(135deg, #1c6f8c 0%, #2a95b8 60%, #3fb6d8 100%);
+  --grad-head: linear-gradient(120deg, #0f1115 0%, #141820 100%);
+  --sh-panel: 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  --sh-soft: 0 4px 14px -8px rgba(0, 0, 0, 0.55);
+  --sh-tab: 0 8px 18px -8px rgba(63, 182, 216, 0.45);
+  --page-bg: radial-gradient(1100px 500px at 8% -5%, rgba(63, 182, 216, 0.05), transparent 60%), #0d0f13;
+  --scroll: #2e3440;
 }
 
 body {
   @apply bg-bg text-text font-sans text-sm leading-normal;
-  background:
-    radial-gradient(1100px 500px at 8% -5%, rgba(63, 182, 216, 0.05), transparent 60%),
-    #0d0f13;
+  background: var(--page-bg);
   background-attachment: fixed;
 }
 
-/* Campos de formulario: el navegador los pinta gris claro en modo oscuro. */
+/* Campos de formulario: en oscuro el navegador los pinta gris claro. */
 @layer base {
-  input:not([type='checkbox']):not([type='radio']),
-  select,
-  textarea {
+  .dark input:not([type='checkbox']):not([type='radio']),
+  .dark select,
+  .dark textarea {
     @apply bg-panel2 text-text placeholder:text-muted;
   }
 }
@@ -28,7 +88,7 @@ body {
   height: 9px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e3440;
+  background: var(--scroll);
   border-radius: 5px;
 }
 
@@ -37,7 +97,7 @@ body {
     @apply rounded-[20px] border border-border bg-card px-6 py-5 shadow-panel;
   }
   .section-title {
-    @apply flex items-center gap-2.5 text-[16px] font-extrabold tracking-tight text-text;
+    @apply flex items-center gap-2.5 text-[16px] font-extrabold tracking-tight text-accent-d dark:text-text;
   }
   .section-title::before {
     content: '';
@@ -47,7 +107,7 @@ body {
     @apply mb-4 mt-1 text-xs text-dim;
   }
   .pill {
-    @apply cursor-pointer rounded-full border border-border bg-panel2 px-3 py-1 text-xs font-semibold text-dim transition-colors hover:border-accent-2 hover:text-accent;
+    @apply cursor-pointer rounded-full border border-border bg-card px-3 py-1 text-xs font-semibold text-dim transition-colors hover:border-accent-2 hover:text-accent;
   }
   .pill-on {
     @apply border-accent-border bg-accent-soft text-accent;
@@ -65,7 +125,7 @@ body {
     @apply mt-3 w-full border-collapse overflow-hidden rounded-xl text-xs;
   }
   .dt th {
-    @apply whitespace-nowrap bg-panel2 px-2.5 py-2 text-left text-[10px] font-bold uppercase tracking-wide text-dim;
+    @apply whitespace-nowrap bg-accent-d px-2.5 py-2 text-left text-[10px] font-bold uppercase tracking-wide text-white dark:bg-panel2 dark:text-dim;
   }
   .dt thead tr:first-child th:first-child {
     @apply rounded-tl-xl;
@@ -74,13 +134,13 @@ body {
     @apply rounded-tr-xl;
   }
   .dt td {
-    @apply border-b border-border px-2.5 py-1.5 text-text;
+    @apply border-b border-grid px-2.5 py-1.5 text-text;
   }
   .dt tbody tr:nth-child(even) {
-    @apply bg-[#181b22];
+    @apply bg-[#f8fafc] dark:bg-[#181b22];
   }
   .dt tbody tr:hover {
-    @apply bg-[#1d2a33];
+    @apply bg-[#e8f4f9] dark:bg-[#1d2a33];
   }
   .kpi-card {
     @apply relative overflow-hidden rounded-2xl border border-border bg-card px-4 py-3.5 shadow-soft;

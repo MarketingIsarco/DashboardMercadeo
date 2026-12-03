@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Bar, Doughnut, Line } from 'react-chartjs-2';
+import { Bar, Doughnut, Line } from '@/components/charts/themed';
 import { ChartBox } from '@/components/charts/ChartBox';
 import { MixedChart } from '@/components/charts/MixedChart';
 import type { MixedData, MixedOptions } from '@/components/charts/MixedChart';
@@ -90,11 +90,12 @@ import {
   visitasDe,
 } from '@/lib/visitas';
 import { CONTENT_REEL, CONTENT_STATIC, STATUS_LOST, STATUS_OPEN } from '@/lib/types';
+import { tc } from '@/lib/tema';
 
 // ── Constantes locales ───────────────────────────────────────────────
 // Un color por etapa del embudo (7). El HTML sólo definía 6 y dejaba la última
 // etapa con color `undefined`; aquí la completamos con el dorado de marca.
-const STAGE_COLORS = ['#3fb6d8', '#a58be0', '#f2b134', '#8fdcf0', '#e0662b', '#12a56b', '#ff8a3d'];
+const STAGE_COLORS = ['#0b5f7e', '#6d4fa8', '#f2b134', '#18a3c5', '#e0662b', '#12a56b', '#ff8a3d'];
 
 function sourceColor(name: string): string {
   return SOURCE_COLORS[name] ?? SOURCE_FALLBACK;
@@ -388,7 +389,7 @@ function PipelineVivo({ leads, ganados }: { leads: Lead[]; ganados: Lead[] }) {
           data={{
             labels: [...STAGES],
             datasets: [
-              { label: 'Abierto', data: abierto, backgroundColor: '#3fb6d866', borderColor: '#3fb6d8', borderWidth: 1 },
+              { label: 'Abierto', data: abierto, backgroundColor: '#0b5f7e66', borderColor: '#0b5f7e', borderWidth: 1 },
               { label: 'Perdido', data: perdido, backgroundColor: '#d6455a66', borderColor: '#d6455a', borderWidth: 1 },
               { label: 'Ganado', data: ganado, backgroundColor: '#12a56b66', borderColor: '#12a56b', borderWidth: 1 },
             ],
@@ -500,8 +501,8 @@ function Timeline({
       label: 'Leads',
       data: chart.counts,
       fill: true,
-      backgroundColor: '#3fb6d815',
-      borderColor: '#3fb6d8',
+      backgroundColor: '#0b5f7e15',
+      borderColor: '#0b5f7e',
       tension: 0.4,
       pointRadius: 3,
       order: 3,
@@ -582,8 +583,8 @@ function Timeline({
                 position: 'left',
                 beginAtZero: true,
                 grid: { color: GRID_COLOR },
-                ticks: { color: '#3fb6d8' },
-                title: { display: true, text: 'Leads', color: '#3fb6d8', font: { size: 10 } },
+                ticks: { color: '#0b5f7e' },
+                title: { display: true, text: 'Leads', color: '#0b5f7e', font: { size: 10 } },
               },
               y2: {
                 type: 'linear',
@@ -912,7 +913,7 @@ function ArrastreVisitas({
           { header: '2+ meses después', cell: (r) => celda(r.despues, r.total, r.esTotal), align: 'right' },
           {
             header: '% que se pasa',
-            cell: (r) => <b style={{ color: DESFASE_COLOR[1] }}>{r.total ? `${r.pctPasan.toFixed(1)}%` : '—'}</b>,
+            cell: (r) => <b style={{ color: tc(DESFASE_COLOR[1]) }}>{r.total ? `${r.pctPasan.toFixed(1)}%` : '—'}</b>,
             align: 'right',
           },
         ]}
@@ -964,8 +965,8 @@ function ConvFuente({ leads, sources }: { leads: Lead[]; sources: string[] }) {
           data={{
             labels: rows.map((r) => r.name),
             datasets: [
-              { label: '% Lead→Cita', data: rows.map((r) => r.pCita), backgroundColor: '#3fb6d844', borderColor: '#3fb6d8', borderWidth: 2 },
-              { label: '% Lead→Visita', data: rows.map((r) => r.pVis), backgroundColor: '#8fdcf044', borderColor: '#8fdcf0', borderWidth: 2 },
+              { label: '% Lead→Cita', data: rows.map((r) => r.pCita), backgroundColor: '#0b5f7e44', borderColor: '#0b5f7e', borderWidth: 2 },
+              { label: '% Lead→Visita', data: rows.map((r) => r.pVis), backgroundColor: '#18a3c544', borderColor: '#18a3c5', borderWidth: 2 },
             ],
           }}
           options={{
@@ -1057,8 +1058,8 @@ function CampType({ leads, ganados }: { leads: Lead[]; ganados: Lead[] }) {
           data={{
             labels: metrics,
             datasets: [
-              { label: 'Reel', data: series(reel, gReel), backgroundColor: '#3fb6d844', borderColor: '#3fb6d8', borderWidth: 2 },
-              { label: 'Estática', data: series(esta, gEsta), backgroundColor: '#8fdcf044', borderColor: '#8fdcf0', borderWidth: 2 },
+              { label: 'Reel', data: series(reel, gReel), backgroundColor: '#0b5f7e44', borderColor: '#0b5f7e', borderWidth: 2 },
+              { label: 'Estática', data: series(esta, gEsta), backgroundColor: '#18a3c544', borderColor: '#18a3c5', borderWidth: 2 },
             ],
           }}
           options={{
@@ -1138,7 +1139,7 @@ function DigitalMonth({
         data={{
           labels: ta.keys.map(monthLabel),
           datasets: [
-            { label: 'Digital', data: dig, backgroundColor: '#3fb6d844', borderColor: '#3fb6d8', borderWidth: 2 },
+            { label: 'Digital', data: dig, backgroundColor: '#0b5f7e44', borderColor: '#0b5f7e', borderWidth: 2 },
             { label: 'No Digital', data: noDig, backgroundColor: '#f2b13444', borderColor: '#f2b134', borderWidth: 2 },
           ],
         }}
@@ -1271,7 +1272,7 @@ function TablaPauta({
   const tasaCita = (f: FilaPauta) => {
     const v = pctNum(f.citas, f.leads);
     const comparable = !f.sinDato && f.leads >= PAUTA_MIN_LEADS;
-    const color = !comparable ? undefined : v >= promedio ? '#2fd08f' : '#ff7a8c';
+    const color = !comparable ? undefined : v >= promedio ? '#0e8a59' : '#c23a4f';
     return (
       <span className="font-semibold" style={{ color }}>
         {f.leads ? `${v.toFixed(1)}%` : '–'}
@@ -1362,7 +1363,7 @@ function LossSection({
             <Doughnut
               data={{
                 labels: donutLabels,
-                datasets: [{ data: donutData, backgroundColor: donutColors.map((c) => `${c}cc`), borderColor: '#15181e', borderWidth: 2 }],
+                datasets: [{ data: donutData, backgroundColor: donutColors.map((c) => `${c}cc`), borderColor: '#fff', borderWidth: 2 }],
               }}
               options={{
                 onClick: (_evt, els) => {
@@ -1499,7 +1500,7 @@ function LossByCampaign({ leads, campaigns }: { leads: Lead[]; campaigns: string
             const n = r.counts[gi];
             if (!n) return <span className="text-muted">–</span>;
             return (
-              <span style={{ color: colors[gi] }} className="font-semibold">
+              <span style={{ color: tc(colors[gi]) }} className="font-semibold">
                 {n} <span className="text-2xs text-muted">{pct(n, r.total)}%</span>
               </span>
             );
@@ -1680,13 +1681,13 @@ function Inversion({
         <Kpi
           size="sm"
           label="Digital"
-          value={kv.total > 0 ? <span style={{ color: DIGITAL_COLOR }}>{millions(kv.digital)}</span> : '–'}
+          value={kv.total > 0 ? <span style={{ color: tc(DIGITAL_COLOR) }}>{millions(kv.digital)}</span> : '–'}
           meta={`${kv.pctDig}% del total`}
         />
         <Kpi
           size="sm"
           label="No-Digital"
-          value={kv.total > 0 ? <span style={{ color: NO_DIGITAL_COLOR }}>{millions(kv.noDigital)}</span> : '–'}
+          value={kv.total > 0 ? <span style={{ color: tc(NO_DIGITAL_COLOR) }}>{millions(kv.noDigital)}</span> : '–'}
           meta={`${100 - kv.pctDig}% del total`}
         />
         <Kpi size="sm" label="CPL Meta (IG+FB)" value={money(kv.cplMeta)} meta="inv. digital ÷ leads Instagram/Facebook" />
@@ -1710,8 +1711,8 @@ function Inversion({
       <div className="mt-6">
         <h3 className="mb-2 text-xs font-semibold text-dim">Desglose por rubro</h3>
         <p className="mb-1 text-2xs text-muted">
-          Gasto mensual por concepto del P&G · <span style={{ color: DIGITAL_COLOR }}>■ Digital</span>{' '}
-          <span style={{ color: NO_DIGITAL_COLOR }}>■ No-Digital</span>. Los rubros sin gasto en el periodo se ocultan.
+          Gasto mensual por concepto del P&G · <span style={{ color: tc(DIGITAL_COLOR) }}>■ Digital</span>{' '}
+          <span style={{ color: tc(NO_DIGITAL_COLOR) }}>■ No-Digital</span>. Los rubros sin gasto en el periodo se ocultan.
         </p>
         <RubrosTable bolsas={bolsas} months={months} />
       </div>
@@ -1797,7 +1798,7 @@ function RubrosTable({ bolsas, months }: { bolsas: Bolsa[]; months: string[] }) 
           {visibles.map(({ r, ri }) => {
             const color = r.digital ? DIGITAL_COLOR : NO_DIGITAL_COLOR;
             return (
-              <tr key={r.label} style={{ background: `${color}10` }}>
+              <tr key={r.label} style={{ background: tc(`${color}10`) }}>
                 <td>
                   <span style={{ color }}>●</span> {r.label}
                 </td>
@@ -1969,7 +1970,7 @@ function BuyerPersona({ filtered, ganados, meta }: { filtered: Lead[]; ganados: 
         />
         <Kpi
           label="Suficiencia"
-          value={<span style={{ color: suf.color }}>{suf.etiqueta}</span>}
+          value={<span style={{ color: tc(suf.color) }}>{suf.etiqueta}</span>}
           size="sm"
           meta={suf.mensaje}
         />
@@ -2048,7 +2049,7 @@ function PerfilMensual({ leads }: { leads: Lead[] }) {
         type: 'bar' as const,
         label: 'Leads',
         data: meses.map((m) => m.total),
-        backgroundColor: '#3fb6d866',
+        backgroundColor: '#0b5f7e66',
         yAxisID: 'y',
         order: 2,
       },
@@ -2122,7 +2123,7 @@ function PerfilMensual({ leads }: { leads: Lead[] }) {
 function PerfilCard({ dist }: { dist: Distribucion }) {
   if (dist.ausente) {
     return (
-      <div className="rounded-lg border border-dashed border-[#2e3440] p-4">
+      <div className="rounded-lg border border-dashed border-[#cbd5e1] dark:border-[#2e3440] p-4">
         <div className="text-xs font-semibold text-dim">{dist.label}</div>
         <p className="mt-2 text-2xs leading-snug text-muted">
           El campo no existe hoy en Pipedrive con ninguno de los nombres que el dashboard busca.
@@ -2133,7 +2134,7 @@ function PerfilCard({ dist }: { dist: Distribucion }) {
 
   if (!dist.conDato) {
     return (
-      <div className="rounded-lg border border-[#2e3440] p-4">
+      <div className="rounded-lg border border-[#e2e8f0] dark:border-[#2e3440] p-4">
         <div className="text-xs font-semibold text-dim">{dist.label}</div>
         <p className="mt-2 text-2xs leading-snug text-muted">
           Ningún trato del recorte tiene este campo diligenciado.
@@ -2147,7 +2148,7 @@ function PerfilCard({ dist }: { dist: Distribucion }) {
   const esRanking = dist.viz === 'ranking';
 
   return (
-    <div className="rounded-lg border border-[#2e3440] p-4">
+    <div className="rounded-lg border border-[#e2e8f0] dark:border-[#2e3440] p-4">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-xs font-semibold text-dim">{dist.label}</span>
         <span className="text-2xs text-muted">n = {dist.conDato.toLocaleString('es-CO')}</span>
@@ -2169,7 +2170,7 @@ function PerfilCard({ dist }: { dist: Distribucion }) {
                 {
                   data: dist.items.map((i) => i.n),
                   backgroundColor: colors.map((c) => `${c}cc`),
-                  borderColor: '#15181e',
+                  borderColor: '#fff',
                   borderWidth: 2,
                 },
               ],
@@ -2307,7 +2308,7 @@ function ExploradorPerfil({ leads, ganados, meta }: { leads: Lead[]; ganados: Le
         cruce, no un problema del filtro.
       </p>
 
-      <div className="rounded-lg border border-[#2e3440] p-3">
+      <div className="rounded-lg border border-[#e2e8f0] dark:border-[#2e3440] p-3">
         <div className="mb-1 flex items-baseline justify-between gap-2">
           <span className="text-2xs font-semibold uppercase tracking-wide text-dim">
             Variables ({sel.length} de 3)
@@ -2404,7 +2405,7 @@ function ExploradorPerfil({ leads, ganados, meta }: { leads: Lead[]; ganados: Le
                       className="absolute inset-y-0 right-0 rounded-sm"
                       style={{
                         width: maxN ? `${(r.n / maxN) * 100}%` : 0,
-                        background: `${PERFIL_COLORS[0]}40`,
+                        background: tc(`${PERFIL_COLORS[0]}40`),
                       }}
                     />
                     <span className="relative font-semibold">{r.n}</span>

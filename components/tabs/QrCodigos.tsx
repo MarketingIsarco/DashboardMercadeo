@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { Bar, Line } from 'react-chartjs-2';
+import { Bar, Line } from '@/components/charts/themed';
 import { ChartBox } from '@/components/charts/ChartBox';
 import { GRID_COLOR, TICK_COLOR, legendBottom } from '@/components/charts/setup';
 import { valueLabelsBar } from '@/components/charts/valueLabels';
@@ -18,6 +18,7 @@ import {
 } from '@/lib/qr';
 import type { QrEstado, QrFila, QrResumen } from '@/lib/qr';
 import type { FilterState } from '@/lib/selectors';
+import { esOscuro, tc } from '@/lib/tema';
 
 // ─────────────────────────────────────────────────────────────────────
 // 09 · Códigos QR
@@ -27,16 +28,16 @@ import type { FilterState } from '@/lib/selectors';
 // ─────────────────────────────────────────────────────────────────────
 
 const ESTADO_COLOR: Record<QrEstado, string> = {
-  Crece: '#2fd08f',
-  Nuevo: '#2fd08f',
-  Estable: '#a3acba',
+  Crece: '#0e8a59',
+  Nuevo: '#0e8a59',
+  Estable: '#64748b',
   Cae: '#d6455a',
-  Inactivo: '#f2b134',
+  Inactivo: '#b07a1e',
   'Nunca escaneado': '#d6455a',
 };
-const ALERTA_COLOR = { Cae: '#d6455a', 'Sin escaneos': '#d6455a', Inactivo: '#f2b134', 'Sin campaña': '#f2b134' } as const;
+const ALERTA_COLOR = { Cae: '#d6455a', 'Sin escaneos': '#d6455a', Inactivo: '#b07a1e', 'Sin campaña': '#b07a1e' } as const;
 const DIAS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-const BASE = '63, 182, 216'; // #3fb6d8
+const base = () => (esOscuro() ? '63, 182, 216' : '11, 95, 126'); // #3fb6d8 / #0b5f7e
 
 const fmt = (n: number) => n.toLocaleString('es-CO');
 
@@ -49,7 +50,7 @@ function Pill({ color, children }: { color: string; children: string }) {
   return (
     <span
       className="inline-block whitespace-nowrap rounded-full border px-2 py-px text-2xs font-semibold"
-      style={{ color, borderColor: color }}
+      style={{ color, borderColor: tc(color) }}
     >
       {children}
     </span>
@@ -65,8 +66,8 @@ function Sparkline({ serie }: { serie: number[] }) {
   const last = pts[pts.length - 1];
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Escaneos por mes: ${serie.join(', ')}`}>
-      <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke="#3fb6d8" strokeWidth={1.6} />
-      {last ? <circle cx={last[0]} cy={last[1]} r={2.4} fill="#3fb6d8" /> : null}
+      <polyline points={pts.map((p) => p.join(',')).join(' ')} fill="none" stroke={tc("#0b5f7e")} strokeWidth={1.6} />
+      {last ? <circle cx={last[0]} cy={last[1]} r={2.4} fill={tc("#0b5f7e")} /> : null}
     </svg>
   );
 }
@@ -196,8 +197,8 @@ function Medios({ r }: { r: QrResumen }) {
               {
                 label: 'Escaneos',
                 data: r.medios.map((m) => m.esc),
-                backgroundColor: '#3fb6d8cc',
-                borderColor: '#3fb6d8',
+                backgroundColor: '#0b5f7ecc',
+                borderColor: '#0b5f7e',
                 borderWidth: 1,
                 maxBarThickness: 70,
               },
@@ -279,7 +280,7 @@ function Fila({ dia, valores, mx, total, horas }: { dia: string; valores: number
             key={i}
             title={`${dia} ${horas[i]}:00 · ${v} escaneos`}
             className="flex h-7 items-center justify-center rounded font-semibold"
-            style={{ background: `rgba(${BASE}, ${a.toFixed(3)})`, color: a > 0.55 ? '#0d0f13' : '#eceff4' }}
+            style={{ background: `rgba(${base()}, ${a.toFixed(3)})`, color: esOscuro() ? (a > 0.55 ? '#0d0f13' : '#eceff4') : a > 0.55 ? '#fff' : '#073b52' }}
           >
             {v || ''}
           </div>

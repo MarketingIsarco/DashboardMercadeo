@@ -7,7 +7,8 @@ import { CONSTRUCTORA_IDX, STAGES } from '@/lib/config/negocio';
 import {
   ALARMAS,
   NIVELES,
-  NIVEL_COLOR,
+  nivelColor,
+  nivelTexto,
   UMBRAL_PROBABLE,
   calificarTodos,
   horaBogota,
@@ -16,6 +17,7 @@ import {
 import type { Bloque, Gravedad, LeadPrio, Nivel, TipoAlarma } from '@/lib/prioridad';
 import { isAbierto } from '@/lib/selectors';
 import type { TabProps } from '@/lib/selectors';
+import { esOscuro, tc } from '@/lib/tema';
 
 /**
  * Capítulos 01–04 de Comercial COIS: qué leads atender primero.
@@ -29,8 +31,8 @@ const PASO = 25;
 const PD = (id: number) => `https://isarco.pipedrive.com/deal/${id}`;
 
 const CHIP: Record<Gravedad, string> = {
-  roja: 'bg-red/10 text-[#ff7a8c]',
-  naranja: 'bg-[#3a2f17] text-[#f2b134]',
+  roja: 'bg-red/10 text-[#9b2335] dark:text-[#ff7a8c]',
+  naranja: 'bg-[#fff4dc] dark:bg-[#3a2f17] text-[#8a5a00] dark:text-[#f2b134]',
   azul: 'bg-cyan/10 text-accent',
 };
 const PUNTO: Record<Gravedad, string> = { roja: 'bg-red', naranja: 'bg-[#f2b134]', azul: 'bg-cyan' };
@@ -41,7 +43,7 @@ function NivelTag({ nivel }: { nivel: Nivel }) {
   return (
     <span
       className="whitespace-nowrap rounded-full px-2 py-px text-[10px] font-bold"
-      style={{ background: NIVEL_COLOR[nivel], color: i === 0 ? '#0d0f13' : '#eceff4' }}
+      style={{ background: nivelColor(nivel), color: nivelTexto(nivel) }}
     >
       {nivel}
     </span>
@@ -149,7 +151,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
                     className={`flex min-w-0 items-center justify-center text-[11px] font-bold transition-opacity ${
                       nivel && nivel !== n ? 'opacity-40' : ''
                     }`}
-                    style={{ flex: c, background: NIVEL_COLOR[n], color: i === 0 ? '#0d0f13' : '#eceff4' }}
+                    style={{ flex: c, background: nivelColor(n), color: esOscuro() ? nivelTexto(n) : i < 3 ? '#fff' : '#0f2433' }}
                   >
                     {c / P.length > 0.03 ? c : ''}
                   </button>
@@ -161,7 +163,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
                 const c = cuenta((p) => p.nivel === n);
                 return (
                   <span key={n} className="inline-flex items-center gap-1.5">
-                    <i className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: NIVEL_COLOR[n] }} />
+                    <i className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: nivelColor(n) }} />
                     {n} <b className="text-text">{c}</b> ({P.length ? Math.round((c * 100) / P.length) : 0} %)
                   </span>
                 );
@@ -210,7 +212,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
             <select
               value={nivel ?? ''}
               onChange={(e) => setNivel((e.target.value || null) as Nivel | null)}
-              className="rounded-lg border border-border bg-panel2 px-2 py-1 text-xs text-text"
+              className="rounded-lg border border-border bg-card px-2 py-1 text-xs text-text"
             >
               <option value="">Todas</option>
               {NIVELES.map((n) => (
@@ -227,7 +229,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Buscar lead"
-            className="rounded-lg border border-border bg-panel2 px-2 py-1 text-xs"
+            className="rounded-lg border border-border bg-card px-2 py-1 text-xs"
           />
           {alarma ? (
             <button type="button" className="pill pill-on" onClick={() => setAlarma(null)}>
@@ -280,7 +282,7 @@ export function PrioridadCois({ filtered, data, meta }: TabProps) {
                           <div className="flex items-center gap-2">
                             <b className="w-6 text-right">{p.puntaje}</b>
                             <span className="h-1.5 flex-1 overflow-hidden rounded bg-border">
-                              <i className="block h-full rounded" style={{ width: `${p.puntaje}%`, background: NIVEL_COLOR[p.nivel] }} />
+                              <i className="block h-full rounded" style={{ width: `${p.puntaje}%`, background: nivelColor(p.nivel) }} />
                             </span>
                             <NivelTag nivel={p.nivel} />
                           </div>
@@ -368,7 +370,7 @@ function Desglose({ p }: { p: LeadPrio }) {
                     <span
                       key={f.rotulo}
                       className={`rounded-md px-1.5 py-px text-[11px] font-semibold ${
-                        f.puntos < 0 ? 'bg-red/10 text-[#ff7a8c]' : 'bg-green/10 text-[#5fe0a8]'
+                        f.puntos < 0 ? 'bg-red/10 text-[#9b2335] dark:text-[#ff7a8c]' : 'bg-green/10 text-[#0b6e47] dark:text-[#5fe0a8]'
                       }`}
                     >
                       {f.puntos > 0 ? '+' : ''}
@@ -554,7 +556,7 @@ function Rendimiento({
                   {/* Color en línea: `.dt td` fija el color del texto y le gana a una utilidad. */}
                   <td
                     className="text-right font-bold"
-                    style={f.conProx === null ? undefined : { color: f.conProx < 70 ? '#d6455a' : '#12a56b' }}
+                    style={f.conProx === null ? undefined : { color: tc(f.conProx < 70 ? '#d6455a' : '#12a56b') }}
                   >
                     {f.conProx === null ? '—' : `${f.conProx} %`}
                   </td>

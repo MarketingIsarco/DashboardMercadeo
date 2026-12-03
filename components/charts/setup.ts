@@ -14,8 +14,26 @@ import {
   Title,
   Tooltip,
 } from 'chart.js';
+import { esOscuro } from '@/lib/tema';
 
 let registered = false;
+
+/**
+ * Colores por defecto de Chart.js según el tema (texto, bordes y tooltip).
+ * Se llama al registrar y cada vez que cambia el tema, antes de volver a
+ * montar las gráficas. Los colores de cada gráfica los traduce `themed.tsx`.
+ */
+export function aplicarTemaGraficas(): void {
+  const oscuro = esOscuro();
+  Chart.defaults.color = oscuro ? '#a3acba' : '#475569';
+  Chart.defaults.borderColor = oscuro ? '#232833' : 'rgba(0,0,0,0.1)';
+  // Tooltip en azul petróleo (claro) o casi negro con borde (oscuro).
+  Chart.defaults.plugins.tooltip.backgroundColor = oscuro ? '#0b0d11' : '#073b52';
+  Chart.defaults.plugins.tooltip.borderColor = oscuro ? '#2e3440' : 'rgba(0,0,0,0)';
+  Chart.defaults.plugins.tooltip.borderWidth = oscuro ? 1 : 0;
+  Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
+  Chart.defaults.plugins.tooltip.bodyColor = oscuro ? '#d5dae3' : '#e2f1f7';
+}
 
 /**
  * Chart.js registra por efecto secundario, así que esto debe correr una sola
@@ -38,15 +56,8 @@ export function ensureChartsRegistered(): void {
   );
   Chart.defaults.font.family = "'Montserrat', sans-serif";
   Chart.defaults.font.size = 11;
-  Chart.defaults.color = '#a3acba';
-  Chart.defaults.borderColor = '#232833';
+  aplicarTemaGraficas();
   Chart.defaults.maintainAspectRatio = false;
-  // Línea gráfica: tooltip en azul petróleo y barras con esquinas suaves.
-  Chart.defaults.plugins.tooltip.backgroundColor = '#0b0d11';
-  Chart.defaults.plugins.tooltip.borderColor = '#2e3440';
-  Chart.defaults.plugins.tooltip.borderWidth = 1;
-  Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
-  Chart.defaults.plugins.tooltip.bodyColor = '#d5dae3';
   Chart.defaults.plugins.tooltip.padding = 10;
   Chart.defaults.plugins.tooltip.cornerRadius = 10;
   Chart.defaults.plugins.tooltip.titleFont = { family: "'Montserrat', sans-serif", weight: 'bold', size: 12 };
@@ -54,8 +65,8 @@ export function ensureChartsRegistered(): void {
   registered = true;
 }
 
-export const GRID_COLOR = '#232833';
-export const TICK_COLOR = '#a3acba';
+export const GRID_COLOR = '#eef2f6';
+export const TICK_COLOR = '#475569';
 
 /** Ejes con la retícula tenue del diseño original. */
 export const baseScales = {
