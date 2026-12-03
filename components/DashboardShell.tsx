@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import logoIsarco from '@/public/isarco-logo.png';
 import logoIsarcoNegativo from '@/public/isarco-logo-negativo.png';
 import { FilterBar } from '@/components/FilterBar';
 import { aplicarTemaGraficas, ensureChartsRegistered } from '@/components/charts/setup';
@@ -110,11 +109,8 @@ export function DashboardShell() {
   return (
     <>
       <header className="sticky top-0 z-40 flex items-center gap-4 bg-grad-head px-6 py-3 shadow-[0_8px_24px_-10px_rgba(5,39,58,0.6)]">
-        {/* Claro: logo a color sobre su caja blanca. Oscuro: logo negativo, sin caja. */}
-        <span className="flex shrink-0 items-center rounded-[14px] bg-white px-3.5 py-1.5 shadow-[0_4px_14px_rgba(0,0,0,0.25)] dark:hidden">
-          <Image src={logoIsarco} alt="ISARCO" priority className="h-9 w-auto shrink-0" sizes="120px" />
-        </span>
-        <span className="hidden shrink-0 items-center dark:flex">
+        {/* Logo negativo directo sobre la franja del encabezado, en los dos modos. */}
+        <span className="flex shrink-0 items-center">
           <Image src={logoIsarcoNegativo} alt="ISARCO" priority className="h-11 w-auto shrink-0" sizes="160px" />
         </span>
 
